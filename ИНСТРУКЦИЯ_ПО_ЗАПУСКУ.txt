@@ -1,0 +1,164 @@
+УТИЛИТА ПРОВЕРКИ ПАРОЛЕЙ НА НАДЁЖНОСТЬ
+Лабораторная работа № 5, вариант 5
+============================================================
+
+ПАПКА ПРОЕКТА
+    D:\!_Универ\3-й курс\Технология и методы прграммирования\!_Прога и модули
+
+ТРЕБОВАНИЯ
+    - Python 3.10 или новее (проект проверен на Python 3.13).
+    - Для проверок нужны пакеты из requirements.txt.
+
+ПОДГОТОВКА (один раз)
+    Откройте PowerShell и перейдите в папку проекта:
+
+        cd "D:\!_Универ\3-й курс\Технология и методы прграммирования\!_Прога и модули"
+
+    Установите инструменты тестирования и анализа:
+
+        python -m pip install -r requirements.txt
+
+------------------------------------------------------------
+1. ЗАПУСК САМОЙ ПРОГРАММЫ
+------------------------------------------------------------
+    Из терминала:
+
+        python main.py
+
+    Либо двойным щелчком по файлу:
+
+        run_pwd_checker.bat
+
+    Пункты главного меню:
+        1 — проверить новый пароль (ввод скрыт);
+        2 — проверить пароли из текстового файла (по одному в строке);
+        3 — настройки: путь к словарю и минимальная длина пароля;
+        4 — сохранить результат последней проверки в JSON;
+        5 — справка;
+        6 — выгрузить текущий словарь в файл;
+        0 — выход.
+
+    Важно: программа должна запускаться из корня проекта, потому что
+    путь к словарю задан относительно текущего каталога
+    (data/dictionaries/sample_weak_passwords.txt).
+
+------------------------------------------------------------
+2. ДЕМОНСТРАЦИЯ ВСЕХ МОДУЛЕЙ СРАЗУ
+------------------------------------------------------------
+    Самый простой способ увидеть работу каждого модуля:
+
+        python demo_modules.py
+
+    Скрипт по очереди вызовет:
+        validators, dictionary_loader, dictionary_checker,
+        entropy_calculator, complexity_evaluator,
+        password_analyzer, report_builder
+    и напечатает результаты.
+
+------------------------------------------------------------
+3. ЗАПУСК ОТДЕЛЬНЫХ МОДУЛЕЙ (КОМАНДЫ)
+------------------------------------------------------------
+    Все команды выполняются из корня проекта.
+
+    validators — проверка входных данных:
+
+        python -c "from src.validators import validate_password; print(validate_password('Abc123!'))"
+
+    dictionary_loader — загрузка словаря:
+
+        python -c "from pathlib import Path; from src.dictionary_loader import DictionaryLoader; print(len(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt')).load()))"
+
+    dictionary_checker — проверка по словарю и leet-вариант:
+
+        python -c "from pathlib import Path; from src.dictionary_loader import DictionaryLoader; from src.dictionary_checker import DictionaryChecker; w=DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt')).load(); c=DictionaryChecker(w); print(c.check_exact('password'), c.check_leet('p@ssw0rd'))"
+
+    entropy_calculator — энтропия пароля:
+
+        python -c "from src.entropy_calculator import EntropyCalculator; print(EntropyCalculator().calculate('Abc123!'))"
+
+    complexity_evaluator — длина и группы символов:
+
+        python -c "from src.complexity_evaluator import ComplexityEvaluator; print(ComplexityEvaluator().evaluate('Abc123!'))"
+
+    password_analyzer — итоговый вердикт:
+
+        python -c "from pathlib import Path; from src.dictionary_loader import DictionaryLoader; from src.password_analyzer import PasswordAnalyzer; a=PasswordAnalyzer(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt'))); print(a.analyze('password').verdict)"
+
+    report_builder — консольный отчёт:
+
+        python -c "from pathlib import Path; from src.dictionary_loader import DictionaryLoader; from src.password_analyzer import PasswordAnalyzer; from src.report_builder import ReportBuilder; a=PasswordAnalyzer(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt'))); print(ReportBuilder().build_console(a.analyze('Abcdefg1')))"
+
+    models — единые подписи вердиктов:
+
+        python -c "from src.models import VERDICT_LABELS; print(VERDICT_LABELS)"
+
+------------------------------------------------------------
+4. ПРОВЕРКИ: ТЕСТЫ, ПОКРЫТИЕ, PYLINT, BANDIT
+------------------------------------------------------------
+    Все проверки сразу (одним файлом):
+
+        run_checks.bat
+
+    Или по отдельности из терминала:
+
+    Тесты:
+        python -m pytest -q
+
+    Тесты с покрытием:
+        python -m pytest --cov=src --cov-report=term-missing -q
+
+    Статический анализ стиля и логики:
+        python -m pylint src/
+
+    Поиск уязвимостей:
+        python -m bandit -r src/
+
+    Ожидаемый результат:
+        87 тестов проходят;
+        покрытие src/ — 100 %;
+        pylint — 10.00/10;
+        bandit — "No issues identified".
+
+------------------------------------------------------------
+5. СТРУКТУРА ПРОЕКТА
+------------------------------------------------------------
+    main.py                  — точка входа, запуск интерфейса
+    demo_modules.py          — демонстрация всех модулей
+    run_pwd_checker.bat      — запуск программы двойным щелчком
+    run_checks.bat           — запуск тестов и анализаторов
+    requirements.txt         — версии pytest, pylint, bandit и др.
+    pyproject.toml           — настройки pylint
+    src/                     — модули программы
+        __init__.py
+        models.py
+        validators.py
+        entropy_calculator.py
+        complexity_evaluator.py
+        dictionary_checker.py
+        dictionary_loader.py
+        password_analyzer.py
+        report_builder.py
+        ui.py
+    tests/                   — модульные тесты pytest
+    data/dictionaries/       — словарь слабых паролей
+    docs/                    — описание архитектуры
+    UML_*.drawio / *.png     — диаграммы проекта
+
+------------------------------------------------------------
+6. ЕСЛИ ЧТО-ТО НЕ РАБОТАЕТ
+------------------------------------------------------------
+    "python не является внутренней или внешней командой"
+        Python не добавлен в PATH. Переустановите его с галочкой
+        "Add Python to PATH" или запускайте через полный путь.
+
+    "No module named pytest" (или pylint, bandit)
+        Выполните: python -m pip install -r requirements.txt
+
+    "Файл словаря не найден"
+        Запускайте программу из корня проекта, а не из другой папки.
+        Проверьте, что существует файл
+        data/dictionaries/sample_weak_passwords.txt
+
+    Кракозябры в консоли
+        Запускайте через run_pwd_checker.bat / run_checks.bat:
+        они переключают кодировку консоли на UTF-8.

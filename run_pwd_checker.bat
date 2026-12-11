@@ -1,4 +1,6 @@
 @echo off
-cd /d D:\Programming-AI\WI-FI\pwd_strength_checker
+chcp 65001 >nul
+set PYTHONUTF8=1
+cd /d "%~dp0"
 python main.py
 pause

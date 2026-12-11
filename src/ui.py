@@ -63,14 +63,11 @@ class UserInterface:  # pylint: disable=too-few-public-methods
 
     def _print_main_menu(self) -> None:
         """Печатает главное меню."""
+        title = "ГЛАВНОЕ МЕНЮ"
+        counter = f"Паролей проверено: {self._checked_count}"
+        gap = 58 - len(title) - len(counter) - 2
         print("+" + "-" * 58 + "+")
-        print(
-            "| "
-            + "ГЛАВНОЕ МЕНЮ".ljust(34)
-            + " Паролей проверено: "
-            + str(self._checked_count).rjust(6)
-            + " |"
-        )
+        print("| " + title + " " * gap + counter + " |")
         print("+" + "-" * 58 + "+")
         print("|                                                        |")
         print("|  1. Проверить новый пароль                             |")
