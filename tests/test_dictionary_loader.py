@@ -1,6 +1,7 @@
 """Тесты загрузки и выгрузки словаря."""
 
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
@@ -51,3 +52,18 @@ def test_empty_path(bad: str) -> None:
 def test_bad_path_type() -> None:
     with pytest.raises(TypeError):
         DictionaryLoader(123)
+
+
+def test_export_error_hides_path(tmp_path: Path) -> None:
+    source = tmp_path / "dict.txt"
+    source.write_text("admin\n", encoding="utf-8")
+    loader = DictionaryLoader(source)
+    secret_dir = tmp_path / "secret"
+
+    # Заглушка: имитируем ошибку диска при записи.
+    with mock.patch("pathlib.Path.open", side_effect=OSError("disk full")):
+        with pytest.raises(DictionaryError) as exc:
+            loader.export(secret_dir / "out.txt")
+
+    # Путь не должен попадать в сообщение, которое видит пользователь.
+    assert str(secret_dir) not in str(exc.value)
