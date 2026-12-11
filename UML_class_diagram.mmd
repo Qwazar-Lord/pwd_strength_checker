@@ -1,0 +1,77 @@
+classDiagram
+    %% Классы
+    class UserInterface {
+        -analyzer: PasswordAnalyzer
+        -reporter: ReportBuilder
+        +run()
+        -read_password(): str
+        -print_report(text: str)
+    }
+
+    class PasswordAnalyzer {
+        -loader: DictionaryLoader
+        -checker: DictionaryChecker
+        -entropy: EntropyCalculator
+        -complexity: ComplexityEvaluator
+        +analyze(password: str): AnalysisResult
+        -make_verdict(result: AnalysisResult): str
+    }
+
+    class ReportBuilder {
+        +build_console(result: AnalysisResult): str
+        +build_json(result: AnalysisResult): str
+    }
+
+    class DictionaryLoader {
+        -path: Path
+        -encoding: str
+        +load(): set[str]
+        -normalize(word: str): str
+    }
+
+    class DictionaryChecker {
+        -dictionary: set[str]
+        -leet_map: dict[str, str]
+        +check_exact(password: str): bool
+        +check_leet(password: str): bool
+        -apply_leet_map(password: str): str
+    }
+
+    class EntropyCalculator {
+        +calculate(password: str): float
+        -alphabet_size(password: str): int
+    }
+
+    class ComplexityEvaluator {
+        -min_length: int = 12
+        +evaluate(password: str): ComplexityReport
+        -count_categories(password: str): int
+    }
+
+    class AnalysisResult {
+        +password_length: int
+        +entropy_bits: float
+        +in_dictionary: bool
+        +is_leet_variant: bool
+        +complexity: ComplexityReport
+        +verdict: str
+    }
+
+    class ComplexityReport {
+        +length: int
+        +categories_used: int
+        +is_long_enough: bool
+    }
+
+    %% Связи
+    UserInterface o-- PasswordAnalyzer : агрегирует
+    UserInterface o-- ReportBuilder : агрегирует
+
+    PasswordAnalyzer o-- DictionaryLoader : агрегирует (инъекция)
+    PasswordAnalyzer *-- DictionaryChecker : composes
+    PasswordAnalyzer *-- EntropyCalculator : composes
+    PasswordAnalyzer *-- ComplexityEvaluator : composes
+
+    DictionaryChecker ..|> set[str] : использует
+
+    AnalysisResult *-- ComplexityReport : composes

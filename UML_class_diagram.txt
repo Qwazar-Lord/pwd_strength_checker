@@ -1,0 +1,85 @@
+================================================================================
+UML-ДИАГРАММА КЛАССОВ — Утилита для проверки паролей на надёжность
+================================================================================
+
+ОСНОВНЫЕ КЛАССЫ:
+
+   ┌─────────────────────┐
+   │   UserInterface     │
+   │                     │
+   │ -analyzer: PasswordAnalyzer
+   │ -reporter: ReportBuilder
+   │                     │
+   │ +run()
+   │ -read_password(): str
+   │ -print_report(text: str)
+   └──────────┬──────────┘
+              │ агрегирует (◇)
+              │
+   ┌──────────▼──────────┐       ┌─────────────────────┐
+   │  PasswordAnalyzer   │       │    ReportBuilder    │
+   │                     │       │                     │
+   │ -loader: DictionaryLoader│   | +build_console()  │
+   │ -checker: DictionaryChecker│ | +build_json()     │
+   │ -entropy: EntropyCalculator│                     │
+   │ -complexity: ComplexityEvaluator│               │
+   │                     │       └─────────────────────┘
+   │ +analyze(): AnalysisResult│
+   │ -make_verdict(): str        │
+   └──────────┬──────────┘       │
+              │ ●───┐            │
+              │     │            │
+   ┌──────────▼──┐ ┌─▼──────────▼─┐ ┌─────────────────────┐
+   │DictionaryLoader│ │DictionaryChecker│ │ EntropyCalculator │
+   │                │ │                │ │                   │
+   │ -path: Path    │ │ -dictionary:set│ │ +calculate(): float│
+   │ -encoding: str │ │ -leet_map:dict│ │ -alphabet_size():int│
+   │                │ │                │ │                   │
+   │ +load(): set   │ │ +check_exact()│ │                   │
+   │ -normalize():str│ │ +check_leet() │ │                   │
+   └────────────────┘ │ -apply_leet_map│ └─────────────────────┘
+                      │              │
+                      └──────┬───────┘
+                             │ зависит от (···)
+                             ▼
+                        ┌────────┐
+                        │ set[str]│
+                        └────────┘
+
+
+   PasswordAnalyzer возвращает AnalysisResult:
+
+   ┌─────────────────────┐       ┌─────────────────────┐
+   │   AnalysisResult    │ ◆───▶ │  ComplexityReport   │
+   │                     │       │                     │
+   │ +password_length: int│       │ +length: int        │
+   │ +entropy_bits: float │       │ +categories_used: int│
+   │ +in_dictionary: bool │       │ +is_long_enough: bool│
+   │ +is_leet_variant: bool│     │                     │
+   │ +verdict: str        │       │                     │
+   │ +complexity          │       │                     │
+   └─────────────────────┘       └─────────────────────┘
+
+
+ЛЕГЕНДА СВЯЗЕЙ:
+
+   ◇  — агрегация (класс содержит ссылку на другой объект, объект передаётся извне)
+   ◆  — композиция (класс создаёт и владит объектом)
+   ··· — зависимость (использование)
+
+
+ОПИСАНИЕ СВЯЗЕЙ:
+
+1. UserInterface ◇— PasswordAnalyzer   (анализатор передаётся в конструктор UI)
+2. UserInterface ◇— ReportBuilder       (строитель отчёта передаётся в конструктор UI)
+3. PasswordAnalyzer ◇— DictionaryLoader (загрузчик внедряется извне через конструктор)
+4. PasswordAnalyzer ◆— DictionaryChecker (создаётся внутри PasswordAnalyzer)
+5. PasswordAnalyzer ◆— EntropyCalculator (создаётся внутри PasswordAnalyzer)
+6. PasswordAnalyzer ◆— ComplexityEvaluator (создаётся внутри PasswordAnalyzer)
+7. DictionaryChecker ··· set[str]       (использует множество словаря)
+8. AnalysisResult ◆— ComplexityReport    (содержит отчёт о сложности)
+
+
+НАСЛЕДОВАНИЯ В ПРОЕКТЕ НЕТ — все классы независимы, связаны отношениями «содержит» или «использует».
+
+================================================================================

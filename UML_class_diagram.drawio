@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-09T00:00:00Z" agent="Mozilla/5.0" version="21.0.0" etag="uml-export" type="device">
+  <diagram name="UML Class Diagram" id="uml-1">
+    <mxGraphModel dx="1422" dy="797" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="UserInterface" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="420" y="40" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="PasswordAnalyzer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="420" y="180" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="ReportBuilder" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="680" y="180" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="DictionaryLoader" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="160" y="340" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="DictionaryChecker" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="340" y="340" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="EntropyCalculator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="340" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="ComplexityEvaluator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="700" y="340" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="AnalysisResult" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="900" y="180" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="ComplexityReport" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="900" y="340" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="set[str]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="470" y="490" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="" style="endArrow=diamond;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="3" target="2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="" style="endArrow=diamond;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="4" target="2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="" style="endArrow=diamond;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="5" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="" style="endArrow=diamond;endFill=1;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="6" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="" style="endArrow=diamond;endFill=1;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="7" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="" style="endArrow=diamond;endFill=1;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="8" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="" style="endArrow=diamond;endFill=1;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="10" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;" edge="1" parent="1" source="6" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

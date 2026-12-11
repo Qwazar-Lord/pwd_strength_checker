@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram name="UML Class Diagram" id="uml-1">
+    <mxGraphModel dx="1370" dy="943" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;UserInterface&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;- analyzer: PasswordAnalyzer&lt;br&gt;- reporter: ReportBuilder&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ run()&lt;br&gt;- read_password(): str&lt;br&gt;- print_report(text: str)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="110" width="230" x="565" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;PasswordAnalyzer&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;- loader: DictionaryLoader&lt;br&gt;- checker: DictionaryChecker&lt;br&gt;- entropy: EntropyCalculator&lt;br&gt;- complexity: ComplexityEvaluator&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ analyze(password: str): AnalysisResult&lt;br&gt;- make_verdict(result: AnalysisResult): str&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="130" width="260" x="550" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;ReportBuilder&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ build_console(result: AnalysisResult): str&lt;br&gt;+ build_json(result: AnalysisResult): str&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="90" width="230" x="880" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;DictionaryLoader&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;- path: Path&lt;br&gt;- encoding: str&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ load(): set[str]&lt;br&gt;- normalize(word: str): str&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="195" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;DictionaryChecker&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;- dictionary: set[str]&lt;br&gt;- leet_map: dict[str, str]&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ check_exact(password: str): bool&lt;br&gt;+ check_leet(password: str): bool&lt;br&gt;- apply_leet_map(password: str): str&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="110" width="230" x="430" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;EntropyCalculator&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ calculate(password: str): float&lt;br&gt;- alphabet_size(password: str): int&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="90" width="210" x="690" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;ComplexityEvaluator&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;- min_length: int = 12&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ evaluate(password: str): ComplexityReport&lt;br&gt;- count_categories(password: str): int&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="920" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;AnalysisResult&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ password_length: int&lt;br&gt;+ entropy_bits: float&lt;br&gt;+ in_dictionary: bool&lt;br&gt;+ is_leet_variant: bool&lt;br&gt;+ complexity: ComplexityReport&lt;br&gt;+ verdict: str&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="130" width="250" x="170" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;ComplexityReport&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&quot;left&quot;&gt;+ length: int&lt;br&gt;+ categories_used: int&lt;br&gt;+ is_long_enough: bool&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="90" width="230" x="180" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=2;rounded=0;whiteSpace=wrap;" value="&lt;table border=&quot;0&quot; cellborder=&quot;1&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;set[str]&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="495" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="20" edge="1" parent="1" source="3" style="endArrow=diamond;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;" target="2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="0.5" as="sourcePoint" />
+            <mxPoint x="1" y="0.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" edge="1" parent="1" source="4" style="endArrow=diamond;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;" target="2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="0.5" as="sourcePoint" />
+            <mxPoint x="1" y="0.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="5" style="endArrow=diamond;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" target="3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="0.5" as="sourcePoint" />
+            <mxPoint x="1" y="0.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" edge="1" parent="1" source="6" style="endArrow=diamond;endFill=1;html=1;strokeColor=#000000;strokeWidth=2;" target="3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="0.5" as="sourcePoint" />
+            <mxPoint x="1" y="0.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" edge="1" parent="1" source="7" style="endArrow=diamond;endFill=1;html=1;strokeColor=#000000;strokeWidth=2;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="0.5" as="sourcePoint" />
+            <mxPoint x="1" y="0.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" edge="1" parent="1" source="8" style="endArrow=diamond;endFill=1;html=1;strokeColor=#000000;strokeWidth=2;" target="3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="0.5" as="sourcePoint" />
+            <mxPoint x="1" y="0.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" edge="1" parent="1" source="10" style="endArrow=diamond;endFill=1;html=1;strokeColor=#000000;strokeWidth=2;" target="9" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="0.5" as="sourcePoint" />
+            <mxPoint x="1" y="0.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" edge="1" parent="1" source="6" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;" target="11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="0.5" as="sourcePoint" />
+            <mxPoint x="1" y="0.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tVJkUjLSdQ69hdOy4Pld-27" edge="1" parent="1" source="3" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.863;entryY=0.017;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
