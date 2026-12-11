@@ -6,3 +6,7 @@ __pycache__/
 .coverage
 htmlcov/
 *.log
+
+# Файлы, создаваемые при ручной проверке выгрузки
+/report.json
+/12sa

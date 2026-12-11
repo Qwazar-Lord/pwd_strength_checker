@@ -61,7 +61,9 @@ def test_set_min_length_invalid(analyzer: PasswordAnalyzer) -> None:
         analyzer.set_min_length(1)
 
 
-def test_set_dictionary_path(analyzer: PasswordAnalyzer, tmp_path: Path) -> None:
+def test_set_dictionary_path(
+    analyzer: PasswordAnalyzer, tmp_path: Path
+) -> None:
     path = tmp_path / "dict.txt"
     path.write_text("CustomPass\n", encoding="utf-8")
 

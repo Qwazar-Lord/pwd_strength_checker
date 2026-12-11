@@ -4,7 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from src.validators import validate_min_length, validate_password, validate_path
+from src.validators import (
+    validate_min_length,
+    validate_password,
+    validate_path,
+)
 
 
 def test_valid_password() -> None:

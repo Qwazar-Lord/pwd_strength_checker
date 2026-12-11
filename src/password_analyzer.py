@@ -73,7 +73,8 @@ class PasswordAnalyzer:
         :raises TypeError: Если значение не целое число.
         :raises ValueError: Если значение вне диапазона 4–128.
         """
-        self._complexity = ComplexityEvaluator(validate_min_length(min_length))
+        valid_length = validate_min_length(min_length)
+        self._complexity = ComplexityEvaluator(valid_length)
 
     def _make_verdict(self, result: AnalysisResult) -> str:
         """Формирует интегральный вердикт: weak / medium / strong."""

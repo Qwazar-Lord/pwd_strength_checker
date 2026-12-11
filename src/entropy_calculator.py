@@ -1,7 +1,8 @@
 """Расчёт энтропии пароля.
 
-Энтропия оценивается по формуле E = L * log2(N), где L — длина пароля,
-а N — размер алфавита, определённый по группам использованных символов.
+Энтропия оценивается по формуле E = L * log2(N), где L — длина
+пароля, а N — размер алфавита, определённый по группам
+использованных символов.
 """
 
 import math
@@ -32,7 +33,7 @@ class EntropyCalculator:  # pylint: disable=too-few-public-methods
         return len(password) * math.log2(n)
 
     def _alphabet_size(self, password: str) -> int:
-        """Определяет размер алфавита по группам использованных символов."""
+        """Определяет размер алфавита по группам символов."""
         size = 0
         if any(c in string.ascii_lowercase for c in password):
             size += 26

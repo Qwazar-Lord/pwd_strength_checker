@@ -17,7 +17,8 @@ logging.basicConfig(
 
 def main() -> None:
     """Создаёт зависимости и запускает консольный интерфейс."""
-    loader = DictionaryLoader(Path("data/dictionaries/sample_weak_passwords.txt"))
+    dictionary = Path("data/dictionaries/sample_weak_passwords.txt")
+    loader = DictionaryLoader(dictionary)
     analyzer = PasswordAnalyzer(loader)
     reporter = rb.ReportBuilder()
     UserInterface(analyzer, reporter).run()

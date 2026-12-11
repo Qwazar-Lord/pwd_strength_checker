@@ -4,7 +4,7 @@ from src.validators import validate_password
 
 
 class DictionaryChecker:
-    """Проверка пароля на совпадение со словарём, включая leet-варианты."""
+    """Проверка пароля на совпадение со словарём и leet-вариантами."""
 
     def __init__(self, dictionary: set[str]) -> None:
         """Создаёт проверяющий.
@@ -15,7 +15,9 @@ class DictionaryChecker:
         if not isinstance(dictionary, set):
             raise TypeError("Словарь должен быть множеством строк")
         self._dictionary = dictionary
-        self._leet_map = {"@": "a", "0": "o", "1": "i", "3": "e", "$": "s"}
+        self._leet_map = {
+            "@": "a", "0": "o", "1": "i", "3": "e", "$": "s"
+        }
 
     def check_exact(self, password: str) -> bool:
         """Проверяет точное совпадение пароля со словарным словом.
@@ -42,4 +44,6 @@ class DictionaryChecker:
 
     def _apply_leet_map(self, password: str) -> str:
         """Заменяет leet-символы на соответствующие буквы."""
-        return "".join(self._leet_map.get(ch, ch) for ch in password.lower())
+        return "".join(
+            self._leet_map.get(ch, ch) for ch in password.lower()
+        )

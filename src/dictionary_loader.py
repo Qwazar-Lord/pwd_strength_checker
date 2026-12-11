@@ -27,7 +27,7 @@ class DictionaryLoader:
         self._encoding = encoding
 
     def load(self) -> set[str]:
-        """Читает файл построчно, нормализует слова, возвращает множество.
+        """Читает файл построчно и возвращает множество слов.
 
         Если файл не найден или недоступен для чтения, возвращается
         пустое множество: программа продолжает работу без словаря.
@@ -39,9 +39,14 @@ class DictionaryLoader:
             return set()
         try:
             with self._path.open("r", encoding=self._encoding) as f:
-                return {self._normalize(line) for line in f if line.strip()}
+                words = {
+                    self._normalize(line)
+                    for line in f
+                    if line.strip()
+                }
+            return words
         except OSError:
-            logger.error("Не удалось прочитать файл словаря: %s", self._path)
+            logger.error("Не удалось прочитать файл: %s", self._path)
             return set()
 
     def export(self, dest: Path) -> int:
@@ -66,8 +71,10 @@ class DictionaryLoader:
         except OSError as exc:
             # Подробности пишем в журнал, пользователю показываем
             # безопасное сообщение без путей и стека вызовов.
-            logger.error("Не удалось записать словарь в %s: %s", dest, exc)
-            raise DictionaryError("Не удалось сохранить файл словаря") from None
+            logger.error(
+                "Не удалось записать словарь в %s: %s", dest, exc
+            )
+            raise DictionaryError("Не удалось сохранить файл") from None
         return len(words)
 
     def _normalize(self, word: str) -> str:

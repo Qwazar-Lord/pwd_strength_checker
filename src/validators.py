@@ -27,7 +27,8 @@ def validate_password(password: str) -> str:
         raise ValueError("Пароль не может быть пустым")
     if len(password) > MAX_PASSWORD_LENGTH:
         raise ValueError(
-            f"Длина пароля не должна превышать {MAX_PASSWORD_LENGTH} символов"
+            "Длина пароля не должна превышать "
+            f"{MAX_PASSWORD_LENGTH} символов"
         )
     return password
 
@@ -41,7 +42,9 @@ def validate_min_length(min_length: int) -> int:
     :raises ValueError: Если значение вне диапазона 4–128.
     """
     # bool является подклассом int, поэтому исключаем его явно
-    if isinstance(min_length, bool) or not isinstance(min_length, int):
+    if isinstance(min_length, bool) or not isinstance(
+        min_length, int
+    ):
         raise TypeError("Минимальная длина должна быть целым числом")
     if not MIN_ALLOWED_LENGTH <= min_length <= MAX_ALLOWED_LENGTH:
         raise ValueError(

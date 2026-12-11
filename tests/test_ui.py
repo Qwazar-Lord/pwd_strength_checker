@@ -219,7 +219,7 @@ def test_export_dictionary_error(
 
     ui._export_dictionary_flow()
 
-    assert "Не удалось сохранить файл словаря" in capsys.readouterr().out
+    assert "Не удалось сохранить файл" in capsys.readouterr().out
 
 
 def test_settings_exit(

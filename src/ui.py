@@ -21,7 +21,9 @@ class UserInterface:  # pylint: disable=too-few-public-methods
         self,
         analyzer: PasswordAnalyzer,
         reporter: ReportBuilder,
-        dictionary_path: Path = Path("data/dictionaries/sample_weak_passwords.txt"),
+        dictionary_path: Path = Path(
+            "data/dictionaries/sample_weak_passwords.txt"
+        ),
     ) -> None:
         """Создаёт интерфейс.
 
@@ -252,7 +254,7 @@ class UserInterface:  # pylint: disable=too-few-public-methods
         input()
 
     def _export_dictionary_flow(self) -> None:
-        """Выгрузка текущего словаря в указанный пользователем файл."""
+        """Выгружает словарь в файл, указанный пользователем."""
 
         def line(text: str = "") -> str:
             s = "|  " + text
@@ -285,7 +287,8 @@ class UserInterface:  # pylint: disable=too-few-public-methods
         dest = Path(dest_input)
         try:
             count = loader.export(dest)
-            print(f"[OK] Словарь выгружен: {count} слов -> {dest.resolve()}")
+            message = f"[OK] Словарь выгружен: {count} слов"
+            print(f"{message} -> {dest.resolve()}")
         except (DictionaryError, TypeError, ValueError) as exc:
             print(f"[ОШИБКА] {exc}")
 

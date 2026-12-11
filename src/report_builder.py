@@ -25,12 +25,15 @@ class ReportBuilder:
             "-" * 30,
             f"Длина пароля: {result.password_length}",
             f"Энтропия: {result.entropy_bits:.1f} бит",
-            f"В словаре слабых паролей: {'Да' if result.in_dictionary else 'Нет'}",
-            f"Leet-вариант словарного слова: {'Да' if result.is_leet_variant else 'Нет'}",
+            "В словаре слабых паролей: "
+            f"{'Да' if result.in_dictionary else 'Нет'}",
+            "Leet-вариант словарного слова: "
+            f"{'Да' if result.is_leet_variant else 'Нет'}",
             "",
             "Оценка сложности:",
             f"  Длина: {result.complexity.length}",
-            f"  Категорий символов использовано: {result.complexity.categories_used}/4",
+            f"  Категорий символов: "
+            f"{result.complexity.categories_used}/4",
             f"  Достаточная длина (>=12): "
             f"{'Да' if result.complexity.is_long_enough else 'Нет'}",
             "",
@@ -43,8 +46,8 @@ class ReportBuilder:
             )
         elif result.verdict == "medium":
             lines.append(
-                "Рекомендация: добавьте больше символов и разнообразия "
-                "для надёжности."
+                "Рекомендация: добавьте больше символов "
+                "и разнообразия для надёжности."
             )
         return "\n".join(lines)
 

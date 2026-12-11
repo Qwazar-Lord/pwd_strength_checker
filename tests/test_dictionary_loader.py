@@ -30,7 +30,8 @@ def test_export_sorts_and_deduplicates(tmp_path: Path) -> None:
     count = DictionaryLoader(source).export(dest)
 
     assert count == 2
-    assert dest.read_text(encoding="utf-8").splitlines() == ["admin", "qwerty"]
+    content = dest.read_text(encoding="utf-8").splitlines()
+    assert content == ["admin", "qwerty"]
 
 
 def test_export_to_directory_raises(tmp_path: Path) -> None:
@@ -61,7 +62,8 @@ def test_export_error_hides_path(tmp_path: Path) -> None:
     secret_dir = tmp_path / "secret"
 
     # Заглушка: имитируем ошибку диска при записи.
-    with mock.patch("pathlib.Path.open", side_effect=OSError("disk full")):
+    error = OSError("disk full")
+    with mock.patch("pathlib.Path.open", side_effect=error):
         with pytest.raises(DictionaryError) as exc:
             loader.export(secret_dir / "out.txt")
 
