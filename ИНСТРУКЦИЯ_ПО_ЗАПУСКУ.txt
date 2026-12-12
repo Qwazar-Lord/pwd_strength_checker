@@ -1,5 +1,5 @@
 УТИЛИТА ПРОВЕРКИ ПАРОЛЕЙ НА НАДЁЖНОСТЬ
-Лабораторная работа № 5, вариант 5
+Лабораторные работы № 5–6, вариант 5
 ============================================================
 
 ПАПКА ПРОЕКТА
@@ -36,6 +36,8 @@
         4 — сохранить результат последней проверки в JSON;
         5 — справка;
         6 — выгрузить текущий словарь в файл;
+        7 — сгенерировать надёжный пароль (длина 8–128);
+        8 — проверить целостность словаря по SHA-256;
         0 — выход.
 
     Важно: программа должна запускаться из корня проекта, потому что
@@ -52,7 +54,8 @@
     Скрипт по очереди вызовет:
         validators, dictionary_loader, dictionary_checker,
         entropy_calculator, complexity_evaluator,
-        password_analyzer, report_builder
+        password_analyzer, password_generator, checksum,
+        report_builder
     и напечатает результаты.
 
 ------------------------------------------------------------
@@ -87,6 +90,14 @@
     report_builder — консольный отчёт:
 
         python -c "from pathlib import Path; from src.dictionary_loader import DictionaryLoader; from src.password_analyzer import PasswordAnalyzer; from src.report_builder import ReportBuilder; a=PasswordAnalyzer(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt'))); print(ReportBuilder().build_console(a.analyze('Abcdefg1')))"
+
+    password_generator — генерация пароля на secrets:
+
+        python -c "from src.password_generator import PasswordGenerator; print(PasswordGenerator(16).generate())"
+
+    checksum — контрольная сумма и проверка целостности:
+
+        python -c "from pathlib import Path; from src.checksum import IntegrityChecker; c=IntegrityChecker(Path('data/dictionaries/sample_weak_passwords.txt')); print(c.calculate())"
 
     models — единые подписи вердиктов:
 
@@ -129,7 +140,7 @@
         python -m bandit -r src/
 
     Ожидаемый результат:
-        87 тестов проходят;
+        120 тестов проходят;
         покрытие src/ — 100 %;
         pylint — 10.00/10;
         bandit — "No issues identified".
@@ -151,11 +162,13 @@
         complexity_evaluator.py
         dictionary_checker.py
         dictionary_loader.py
+        password_generator.py
+        checksum.py
         password_analyzer.py
         report_builder.py
         ui.py
     tests/                   — модульные тесты pytest
-    data/dictionaries/       — словарь слабых паролей
+    data/dictionaries/       — словарь слабых паролей и его .sha256
     docs/                    — описание архитектуры
     UML_*.drawio / *.png     — диаграммы проекта
 
@@ -173,6 +186,11 @@
         Запускайте программу из корня проекта, а не из другой папки.
         Проверьте, что существует файл
         data/dictionaries/sample_weak_passwords.txt
+
+    "Контрольная сумма не найдена"
+        Это нормально при первом запуске пункта 8: сумма будет
+        создана автоматически. Если словарь изменяли намеренно,
+        удалите старый файл .sha256 и создайте сумму заново.
 
     Кракозябры в консоли
         Запускайте через run_pwd_checker.bat / run_checks.bat:

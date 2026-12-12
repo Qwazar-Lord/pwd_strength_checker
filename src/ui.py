@@ -3,9 +3,11 @@
 from getpass import getpass
 from pathlib import Path
 
+from src.checksum import IntegrityChecker, IntegrityError
 from src.dictionary_loader import DictionaryError, DictionaryLoader
 from src.models import VERDICT_LABELS, AnalysisResult
 from src.password_analyzer import PasswordAnalyzer
+from src.password_generator import DEFAULT_LENGTH, PasswordGenerator
 from src.report_builder import ReportBuilder
 
 
@@ -41,7 +43,7 @@ class UserInterface:  # pylint: disable=too-few-public-methods
         """Запускает цикл главного меню."""
         while True:
             self._print_main_menu()
-            choice = input("Выберите пункт (0-6): ").strip()
+            choice = input("Выберите пункт (0-8): ").strip()
             if choice == "0":
                 print("До свидания!")
                 break
@@ -57,8 +59,12 @@ class UserInterface:  # pylint: disable=too-few-public-methods
                 self._help_flow()
             elif choice == "6":
                 self._export_dictionary_flow()
+            elif choice == "7":
+                self._generate_password_flow()
+            elif choice == "8":
+                self._integrity_flow()
             else:
-                print("[ОШИБКА] Введите число от 0 до 6.")
+                print("[ОШИБКА] Введите число от 0 до 8.")
                 input("Нажмите Enter для продолжения...")
 
     def _print_main_menu(self) -> None:
@@ -76,6 +82,8 @@ class UserInterface:  # pylint: disable=too-few-public-methods
         print("|  4. Экспорт отчёта в JSON                              |")
         print("|  5. Справка                                            |")
         print("|  6. Выгрузить словарь в файл                           |")
+        print("|  7. Сгенерировать надёжный пароль                      |")
+        print("|  8. Проверить целостность словаря                      |")
         print("|  0. Выход                                              |")
         print("|                                                        |")
         print("+" + "-" * 58 + "+")
@@ -345,6 +353,67 @@ class UserInterface:  # pylint: disable=too-few-public-methods
                 print("[ОШИБКА] Введите число от 0 до 3.")
                 input("Нажмите Enter...")
 
+    def _generate_password_flow(self) -> None:
+        """Генерирует пароль и сразу проверяет его надёжность."""
+        print("+" + "-" * 58 + "+")
+        print("| " + "ГЕНЕРАЦИЯ ПАРОЛЯ".center(56) + " |")
+        print("+" + "-" * 58 + "+")
+        raw = input("Длина пароля (8-128, Enter = 16): ").strip()
+        if not raw:
+            length = DEFAULT_LENGTH
+        else:
+            try:
+                length = int(raw)
+            except ValueError:
+                print("[ОШИБКА] Введите целое число.")
+                input("Нажмите Enter для возврата в меню...")
+                return
+        try:
+            password = PasswordGenerator(length).generate()
+        except (TypeError, ValueError) as exc:
+            print(f"[ОШИБКА] {exc}")
+            input("Нажмите Enter для возврата в меню...")
+            return
+
+        print(f"[OK] Сгенерирован пароль: {password}")
+        self._checked_count += 1
+        self._last_result = self._analyzer.analyze(password)
+        self._print_result_screen(self._last_result)
+
+    def _integrity_flow(self) -> None:
+        """Проверяет целостность словаря по контрольной сумме."""
+        checker = IntegrityChecker(self._dictionary_path)
+        print("+" + "-" * 58 + "+")
+        print("| " + "ЦЕЛОСТНОСТЬ СЛОВАРЯ".center(56) + " |")
+        print("+" + "-" * 58 + "+")
+        print(f"Файл: {self._dictionary_path}")
+        print(f"Контрольная сумма: {checker.checksum_path.name}")
+
+        if not checker.checksum_path.exists():
+            try:
+                created = checker.save()
+            except IntegrityError as exc:
+                print(f"[ОШИБКА] {exc}")
+            else:
+                print(
+                    f"[OK] Контрольная сумма создана: {created.name}"
+                )
+        else:
+            try:
+                is_valid = checker.verify()
+            except IntegrityError as exc:
+                print(f"[ОШИБКА] {exc}")
+            else:
+                if is_valid:
+                    print("[OK] Целостность словаря подтверждена.")
+                else:
+                    print(
+                        "[ОШИБКА] Словарь изменён после "
+                        "создания суммы."
+                    )
+
+        input("Нажмите Enter для возврата в меню...")
+
     def _help_flow(self) -> None:
         """Экран справки."""
         print("+" + "-" * 58 + "+")
@@ -364,6 +433,13 @@ class UserInterface:  # pylint: disable=too-few-public-methods
         print("|    СРЕДНИЙ  - приемлемый, но можно лучше               |")
         print("|    НАДЁЖНЫЙ - сложный пароль, подходит для использования|")
         print("|                                                        |")
+        for text in (
+            "Дополнительно:",
+            "  7 - генерация надёжного пароля",
+            "  8 - контроль целостности словаря",
+            "",
+        ):
+            print("|  " + text.ljust(55) + "|")
         print("|  Нажмите Enter для возврата в меню                     |")
         print("+" + "-" * 58 + "+")
         input()

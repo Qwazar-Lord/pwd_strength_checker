@@ -10,12 +10,14 @@
 
 from pathlib import Path
 
+from src.checksum import IntegrityChecker
 from src.complexity_evaluator import ComplexityEvaluator
 from src.dictionary_checker import DictionaryChecker
 from src.dictionary_loader import DictionaryLoader
 from src.entropy_calculator import EntropyCalculator
 from src.models import VERDICT_LABELS
 from src.password_analyzer import PasswordAnalyzer
+from src.password_generator import PasswordGenerator
 from src.report_builder import ReportBuilder
 from src.validators import (
     validate_min_length,
@@ -80,7 +82,25 @@ def main() -> None:
             f"энтропия {result.entropy_bits:.2f} бит"
         )
 
-    section("7. report_builder — консольный и JSON-отчёт")
+    section("7. password_generator — генерация на secrets")
+    generator = PasswordGenerator(16)
+    generated = generator.generate()
+    generated_result = analyzer.analyze(generated)
+    print("Сгенерированный пароль:", generated)
+    print(
+        "Вердикт:",
+        VERDICT_LABELS[generated_result.verdict],
+        f"(энтропия {generated_result.entropy_bits:.2f} бит)",
+    )
+
+    section("8. checksum — контроль целостности по SHA-256")
+    checker = IntegrityChecker(DICT_PATH)
+    print("SHA-256 словаря:", checker.calculate())
+    print("Сумма сохранена:", checker.checksum_path.exists())
+    if checker.checksum_path.exists():
+        print("Целостность подтверждена:", checker.verify())
+
+    section("9. report_builder — консольный и JSON-отчёт")
     result = analyzer.analyze(STRONG_PASSWORD)
     builder = ReportBuilder()
     print(builder.build_console(result))
