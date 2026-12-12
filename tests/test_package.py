@@ -9,4 +9,4 @@ def test_package_exports() -> None:
 
 
 def test_package_version() -> None:
-    assert pwdchecker.__version__ == "1.0.0"
+    assert pwdchecker.__version__ == "1.1.0"
