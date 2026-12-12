@@ -5,3 +5,5 @@ pytest==9.2.0
 pytest-cov==7.1.0
 pylint==4.2.0
 bandit==1.9.4
+build==1.6.1
+pip-audit==2.10.1
