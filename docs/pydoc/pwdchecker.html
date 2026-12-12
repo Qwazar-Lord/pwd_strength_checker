@@ -7,7 +7,7 @@
 
 <table class="heading">
 <tr class="heading-text decor">
-<td class="title">&nbsp;<br><strong class="title">pwdchecker</strong> (version 1.0.0)</td>
+<td class="title">&nbsp;<br><strong class="title">pwdchecker</strong> (version 1.1.0)</td>
 <td class="extra"><a href=".">index</a><br><a href="file:d%3A%5C%21_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%5C3-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%5C%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B%20%D0%BF%D1%80%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%5C%21_%D0%BF%D1%80%D0%BE%D0%B3%D0%B0%20%D0%B8%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B8%5Cpwdchecker%5C__init__.py">d:\!_универ\3-й курс\технология и методы прграммирования\!_прога и модули\pwdchecker\__init__.py</a></td></tr></table>
     <p><span class="code">Пакет&nbsp;«Утилита&nbsp;для&nbsp;проверки&nbsp;паролей&nbsp;на&nbsp;надёжность».<br>
 &nbsp;<br>
@@ -20,17 +20,19 @@
 <td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Package Contents</strong></td></tr>
     
 <tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
-<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="pwdchecker.checksum.html">checksum</a><br>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="pwdchecker.access.html">access</a><br>
+<a href="pwdchecker.checksum.html">checksum</a><br>
 <a href="pwdchecker.cli.html">cli</a><br>
 <a href="pwdchecker.complexity_evaluator.html">complexity_evaluator</a><br>
 </td><td class="multicolumn"><a href="pwdchecker.dictionary_checker.html">dictionary_checker</a><br>
 <a href="pwdchecker.dictionary_loader.html">dictionary_loader</a><br>
 <a href="pwdchecker.entropy_calculator.html">entropy_calculator</a><br>
-</td><td class="multicolumn"><a href="pwdchecker.models.html">models</a><br>
-<a href="pwdchecker.password_analyzer.html">password_analyzer</a><br>
+<a href="pwdchecker.models.html">models</a><br>
+</td><td class="multicolumn"><a href="pwdchecker.password_analyzer.html">password_analyzer</a><br>
 <a href="pwdchecker.password_generator.html">password_generator</a><br>
-</td><td class="multicolumn"><a href="pwdchecker.report_builder.html">report_builder</a><br>
-<a href="pwdchecker.ui.html">ui</a><br>
+<a href="pwdchecker.report_builder.html">report_builder</a><br>
+<a href="pwdchecker.strings.html">strings</a><br>
+</td><td class="multicolumn"><a href="pwdchecker.ui.html">ui</a><br>
 <a href="pwdchecker.validators.html">validators</a><br>
 </td></tr></table></td></tr></table><p>
 <table class="section">
@@ -49,7 +51,8 @@
 <dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
 </dt><dd>
 <dl>
-<dt class="heading-text"><a href="pwdchecker.checksum.html#IntegrityChecker">pwdchecker.checksum.IntegrityChecker</a>
+<dt class="heading-text"><a href="pwdchecker.access.html#AuditBuffer">pwdchecker.access.AuditBuffer</a>
+</dt><dt class="heading-text"><a href="pwdchecker.checksum.html#IntegrityChecker">pwdchecker.checksum.IntegrityChecker</a>
 </dt><dt class="heading-text"><a href="pwdchecker.complexity_evaluator.html#ComplexityEvaluator">pwdchecker.complexity_evaluator.ComplexityEvaluator</a>
 </dt><dt class="heading-text"><a href="pwdchecker.dictionary_checker.html#DictionaryChecker">pwdchecker.dictionary_checker.DictionaryChecker</a>
 </dt><dt class="heading-text"><a href="pwdchecker.dictionary_loader.html#DictionaryLoader">pwdchecker.dictionary_loader.DictionaryLoader</a>
@@ -116,6 +119,52 @@ Data and other attributes defined here:<br>
 
 <dl><dt><strong>__match_args__</strong> = ('password_length', 'entropy_bits', 'in_dictionary', 'is_leet_variant', 'complexity', 'verdict')</dl>
 
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="AuditBuffer">class <strong>AuditBuffer</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#AuditBuffer">AuditBuffer</a>()&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Буфер&nbsp;событий&nbsp;аудита&nbsp;с&nbsp;изолированным&nbsp;списком&nbsp;на&nbsp;экземпляр.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="AuditBuffer-__init__"><strong>__init__</strong></a>(self) -&gt; None</dt><dd><span class="code">Создаёт&nbsp;пустой&nbsp;буфер.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-__len__"><strong>__len__</strong></a>(self) -&gt; int</dt><dd><span class="code">Возвращает&nbsp;число&nbsp;событий&nbsp;в&nbsp;буфере.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-add_event"><strong>add_event</strong></a>(self, event: dict[str, typing.Any]) -&gt; None</dt><dd><span class="code">Добавляет&nbsp;событие&nbsp;в&nbsp;буфер.<br>
+&nbsp;<br>
+Событие&nbsp;копируется,&nbsp;чтобы&nbsp;внешний&nbsp;словарь&nbsp;не&nbsp;стал&nbsp;псевдонимом<br>
+внутреннего&nbsp;состояния&nbsp;буфера.<br>
+&nbsp;<br>
+:param&nbsp;event:&nbsp;Словарь&nbsp;события.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;event&nbsp;не&nbsp;является&nbsp;словарём.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-count_events"><strong>count_events</strong></a>(self, level: str) -&gt; int</dt><dd><span class="code">Считает&nbsp;события&nbsp;с&nbsp;указанным&nbsp;уровнем.<br>
+&nbsp;<br>
+:param&nbsp;level:&nbsp;Уровень&nbsp;события&nbsp;(INFO,&nbsp;WARNING&nbsp;и&nbsp;т.&nbsp;п.).<br>
+:return:&nbsp;Количество&nbsp;событий.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-flush"><strong>flush</strong></a>(self) -&gt; list[dict[str, typing.Any]]</dt><dd><span class="code">Возвращает&nbsp;все&nbsp;события&nbsp;и&nbsp;очищает&nbsp;буфер.<br>
+&nbsp;<br>
+:return:&nbsp;Новый&nbsp;список&nbsp;событий.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-get_last"><strong>get_last</strong></a>(self, n: int) -&gt; list[dict[str, typing.Any]]</dt><dd><span class="code">Возвращает&nbsp;последние&nbsp;n&nbsp;событий.<br>
+&nbsp;<br>
+:param&nbsp;n:&nbsp;Количество&nbsp;событий;&nbsp;при&nbsp;n&nbsp;&lt;=&nbsp;0&nbsp;возвращается&nbsp;[].<br>
+:return:&nbsp;Новый&nbsp;список&nbsp;(срез)&nbsp;событий.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;n&nbsp;не&nbsp;целое&nbsp;число.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
 </td></tr></table> <p>
 <table class="section">
 <tr class="decor title-decor heading-text">
@@ -596,12 +645,86 @@ Data descriptors defined here:<br>
 <td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
     
 <tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
-<td class="singlecolumn"><dl><dt><a name="-main"><strong>main</strong></a>() -&gt; None</dt><dd><span class="code">Настраивает&nbsp;журнал,&nbsp;собирает&nbsp;зависимости&nbsp;и&nbsp;запускает&nbsp;меню.</span></dd></dl>
+<td class="singlecolumn"><dl><dt><a name="-build_report"><strong>build_report</strong></a>(events: list[dict[str, typing.Any]]) -&gt; str</dt><dd><span class="code">Собирает&nbsp;текстовый&nbsp;отчёт&nbsp;из&nbsp;событий&nbsp;аудита.<br>
+&nbsp;<br>
+Строки&nbsp;соединяются&nbsp;через&nbsp;"".join(),&nbsp;а&nbsp;не&nbsp;через&nbsp;конкатенацию&nbsp;в<br>
+цикле:&nbsp;это&nbsp;линейная&nbsp;сложность&nbsp;вместо&nbsp;квадратичной.<br>
+&nbsp;<br>
+:param&nbsp;events:&nbsp;Список&nbsp;словарей&nbsp;с&nbsp;полями&nbsp;timestamp,&nbsp;level,&nbsp;user,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;message.<br>
+:return:&nbsp;Текст&nbsp;отчёта;&nbsp;каждая&nbsp;строка&nbsp;заканчивается&nbsp;переводом<br>
+&nbsp;&nbsp;&nbsp;&nbsp;строки.&nbsp;Для&nbsp;пустого&nbsp;списка&nbsp;возвращается&nbsp;пустая&nbsp;строка.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;events&nbsp;не&nbsp;список&nbsp;или&nbsp;элемент&nbsp;не&nbsp;словарь.<br>
+:raises&nbsp;ValueError:&nbsp;Если&nbsp;в&nbsp;событии&nbsp;отсутствует&nbsp;нужное&nbsp;поле.</span></dd></dl>
+ <dl><dt><a name="-check_login"><strong>check_login</strong></a>(user: str, auth_service: Any) -&gt; bool</dt><dd><span class="code">Проверяет&nbsp;вход&nbsp;через&nbsp;внешний&nbsp;сервис&nbsp;аутентификации.<br>
+&nbsp;<br>
+Функция&nbsp;не&nbsp;выполняет&nbsp;сетевых&nbsp;вызовов&nbsp;самостоятельно:&nbsp;сервис<br>
+передаётся&nbsp;снаружи,&nbsp;что&nbsp;позволяет&nbsp;подменить&nbsp;его&nbsp;Mock&nbsp;в&nbsp;тестах.<br>
+&nbsp;<br>
+:param&nbsp;user:&nbsp;Имя&nbsp;пользователя.<br>
+:param&nbsp;auth_service:&nbsp;Объект&nbsp;с&nbsp;методом&nbsp;authenticate(user).<br>
+:return:&nbsp;True,&nbsp;если&nbsp;сервис&nbsp;подтвердил&nbsp;вход.</span></dd></dl>
+ <dl><dt><a name="-filter_allowed"><strong>filter_allowed</strong></a>(items: list[typing.Any], allowlist: list[typing.Any]) -&gt; list[typing.Any]</dt><dd><span class="code">Оставляет&nbsp;элементы,&nbsp;входящие&nbsp;в&nbsp;allowlist.<br>
+&nbsp;<br>
+Возвращается&nbsp;новый&nbsp;список;&nbsp;исходный&nbsp;items&nbsp;не&nbsp;изменяется.<br>
+&nbsp;<br>
+:param&nbsp;items:&nbsp;Проверяемые&nbsp;элементы.<br>
+:param&nbsp;allowlist:&nbsp;Разрешённые&nbsp;значения.<br>
+:return:&nbsp;Новый&nbsp;список&nbsp;элементов&nbsp;из&nbsp;allowlist.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;аргумент&nbsp;не&nbsp;является&nbsp;списком.</span></dd></dl>
+ <dl><dt><a name="-has_access"><strong>has_access</strong></a>(user_roles: list[str], allowed_roles: list[str]) -&gt; bool</dt><dd><span class="code">Проверяет&nbsp;пересечение&nbsp;ролей&nbsp;пользователя&nbsp;и&nbsp;разрешённых&nbsp;ролей.<br>
+&nbsp;<br>
+:param&nbsp;user_roles:&nbsp;Роли&nbsp;пользователя.<br>
+:param&nbsp;allowed_roles:&nbsp;Роли,&nbsp;дающие&nbsp;доступ.<br>
+:return:&nbsp;True,&nbsp;если&nbsp;хотя&nbsp;бы&nbsp;одна&nbsp;роль&nbsp;входит&nbsp;в&nbsp;allowed_roles.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;аргумент&nbsp;не&nbsp;является&nbsp;списком.</span></dd></dl>
+ <dl><dt><a name="-is_valid_username"><strong>is_valid_username</strong></a>(username: str | None) -&gt; bool</dt><dd><span class="code">Проверяет&nbsp;имя&nbsp;пользователя&nbsp;по&nbsp;allowlist&nbsp;символов.<br>
+&nbsp;<br>
+Разрешены&nbsp;только&nbsp;латинские&nbsp;буквы,&nbsp;цифры,&nbsp;подчёркивание&nbsp;и&nbsp;дефис;<br>
+длина&nbsp;—&nbsp;от&nbsp;3&nbsp;до&nbsp;32&nbsp;символов.&nbsp;Пустая&nbsp;строка,&nbsp;None,&nbsp;кириллица&nbsp;и<br>
+эмодзи&nbsp;отклоняются.<br>
+&nbsp;<br>
+:param&nbsp;username:&nbsp;Проверяемое&nbsp;имя.<br>
+:return:&nbsp;True,&nbsp;если&nbsp;имя&nbsp;допустимо.</span></dd></dl>
+ <dl><dt><a name="-load_access_config"><strong>load_access_config</strong></a>(path: str | pathlib._local.Path) -&gt; list[str]</dt><dd><span class="code">Загружает&nbsp;список&nbsp;разрешённых&nbsp;ролей&nbsp;из&nbsp;JSON-файла.<br>
+&nbsp;<br>
+:param&nbsp;path:&nbsp;Путь&nbsp;к&nbsp;JSON-файлу&nbsp;с&nbsp;ключом&nbsp;allowed_roles.<br>
+:return:&nbsp;Новый&nbsp;список&nbsp;разрешённых&nbsp;ролей.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;путь&nbsp;не&nbsp;строка&nbsp;и&nbsp;не&nbsp;Path.<br>
+:raises&nbsp;ValueError:&nbsp;Если&nbsp;файл&nbsp;не&nbsp;читается,&nbsp;содержит&nbsp;неверный&nbsp;JSON<br>
+&nbsp;&nbsp;&nbsp;&nbsp;или&nbsp;поле&nbsp;allowed_roles&nbsp;имеет&nbsp;неверный&nbsp;тип.</span></dd></dl>
+ <dl><dt><a name="-main"><strong>main</strong></a>() -&gt; None</dt><dd><span class="code">Настраивает&nbsp;журнал,&nbsp;собирает&nbsp;зависимости&nbsp;и&nbsp;запускает&nbsp;меню.</span></dd></dl>
+ <dl><dt><a name="-normalize_username"><strong>normalize_username</strong></a>(raw: str | None) -&gt; str</dt><dd><span class="code">Приводит&nbsp;имя&nbsp;пользователя&nbsp;к&nbsp;канонической&nbsp;форме.<br>
+&nbsp;<br>
+Выполняется&nbsp;NFKC-нормализация&nbsp;Unicode,&nbsp;удаление&nbsp;пробелов&nbsp;по&nbsp;краям<br>
+и&nbsp;приведение&nbsp;к&nbsp;нижнему&nbsp;регистру&nbsp;через&nbsp;casefold().&nbsp;casefold()<br>
+корректнее&nbsp;lower()&nbsp;для&nbsp;идентификаторов:&nbsp;например,&nbsp;«Straße»<br>
+превращается&nbsp;в&nbsp;«strasse».<br>
+&nbsp;<br>
+:param&nbsp;raw:&nbsp;Исходная&nbsp;строка.<br>
+:return:&nbsp;Нормализованная&nbsp;строка.<br>
+:raises&nbsp;ValueError:&nbsp;Если&nbsp;raw&nbsp;равно&nbsp;None.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;raw&nbsp;не&nbsp;является&nbsp;строкой.</span></dd></dl>
+ <dl><dt><a name="-parse_log_line"><strong>parse_log_line</strong></a>(line: str) -&gt; dict[str, str]</dt><dd><span class="code">Разбирает&nbsp;строку&nbsp;журнала&nbsp;на&nbsp;четыре&nbsp;поля.<br>
+&nbsp;<br>
+Используется&nbsp;split("&nbsp;",&nbsp;3),&nbsp;поэтому&nbsp;пробелы&nbsp;внутри&nbsp;сообщения<br>
+сохраняются.<br>
+&nbsp;<br>
+:param&nbsp;line:&nbsp;Строка&nbsp;вида&nbsp;«2025-01-01&nbsp;INFO&nbsp;alice&nbsp;login_ok».<br>
+:return:&nbsp;Словарь&nbsp;с&nbsp;ключами&nbsp;timestamp,&nbsp;level,&nbsp;user,&nbsp;message.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;line&nbsp;не&nbsp;является&nbsp;строкой.<br>
+:raises&nbsp;ValueError:&nbsp;Если&nbsp;полей&nbsp;меньше&nbsp;четырёх&nbsp;или&nbsp;поле&nbsp;пустое.</span></dd></dl>
+ <dl><dt><a name="-parse_port"><strong>parse_port</strong></a>(value: str) -&gt; int</dt><dd><span class="code">Преобразует&nbsp;строку&nbsp;в&nbsp;номер&nbsp;порта.<br>
+&nbsp;<br>
+:param&nbsp;value:&nbsp;Строка&nbsp;с&nbsp;целым&nbsp;числом.<br>
+:return:&nbsp;Номер&nbsp;порта&nbsp;в&nbsp;диапазоне&nbsp;0–65535.<br>
+:raises&nbsp;ValueError:&nbsp;Если&nbsp;значение&nbsp;не&nbsp;строка,&nbsp;не&nbsp;число&nbsp;или&nbsp;порт<br>
+&nbsp;&nbsp;&nbsp;&nbsp;вне&nbsp;допустимого&nbsp;диапазона.</span></dd></dl>
 </td></tr></table><p>
 <table class="section">
 <tr class="decor data-decor heading-text">
 <td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
     
 <tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
-<td class="singlecolumn"><strong>__all__</strong> = ['AnalysisResult', 'ComplexityReport', 'DictionaryError', 'DictionaryLoader', 'DictionaryChecker', 'EntropyCalculator', 'ComplexityEvaluator', 'IntegrityChecker', 'IntegrityError', 'PasswordAnalyzer', 'PasswordGenerator', 'ReportBuilder', 'main']</td></tr></table>
+<td class="singlecolumn"><strong>__all__</strong> = ['AnalysisResult', 'ComplexityReport', 'DictionaryError', 'DictionaryLoader', 'DictionaryChecker', 'EntropyCalculator', 'ComplexityEvaluator', 'IntegrityChecker', 'IntegrityError', 'PasswordAnalyzer', 'PasswordGenerator', 'ReportBuilder', 'AuditBuffer', 'build_report', 'check_login', 'filter_allowed', 'has_access', 'is_valid_username', 'load_access_config', 'normalize_username', ...]</td></tr></table>
 </body></html>

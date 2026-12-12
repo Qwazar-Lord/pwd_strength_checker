@@ -58,6 +58,10 @@
         report_builder
     и напечатает результаты.
 
+    Отдельная демонстрация копирования списков и матриц (ЛР8):
+
+        python demo_lists.py
+
 ------------------------------------------------------------
 3. ЗАПУСК ОТДЕЛЬНЫХ МОДУЛЕЙ (КОМАНДЫ)
 ------------------------------------------------------------
@@ -103,6 +107,14 @@
 
         python -c "from pwdchecker.models import VERDICT_LABELS; print(VERDICT_LABELS)"
 
+    strings — нормализация имени и разбор строки журнала:
+
+        python -c "from pwdchecker.strings import normalize_username, parse_log_line; print(normalize_username('  Alice ')); print(parse_log_line('2025-01-01 INFO alice login_ok'))"
+
+    access — роли и буфер аудита:
+
+        python -c "from pwdchecker.access import has_access, AuditBuffer; print(has_access(['admin'], ['admin', 'user'])); b = AuditBuffer(); b.add_event({'level': 'INFO'}); print(b.count_events('INFO'))"
+
 ------------------------------------------------------------
 4. ПРОВЕРКИ: ТЕСТЫ, ПОКРЫТИЕ, PYLINT, BANDIT
 ------------------------------------------------------------
@@ -140,8 +152,8 @@
         python -m bandit -r pwdchecker/
 
     Ожидаемый результат:
-        122 теста проходят;
-        покрытие pwdchecker/ — 100 %;
+        229 тестов проходят;
+        покрытие pwdchecker/ — 100 % (712 исполняемых строк);
         pylint — 10.00/10;
         bandit — "No issues identified".
 
@@ -150,6 +162,7 @@
 ------------------------------------------------------------
     main.py                  — точка входа, запуск интерфейса
     demo_modules.py          — демонстрация всех модулей
+    demo_lists.py            — копирование списков и матрицы (ЛР8)
     run_pwd_checker.bat      — запуск программы двойным щелчком
     run_checks.bat           — запуск тестов и анализаторов
     requirements.txt         — версии pytest, pylint, bandit и др.
@@ -168,7 +181,9 @@
         password_analyzer.py
         report_builder.py
         ui.py
-    tests/                   — модульные тесты pytest
+        strings.py           — нормализация, разбор журнала и порта
+        access.py            — роли, allowlist, буфер аудита
+    tests/                   — модульные тесты pytest и conftest.py
     data/dictionaries/       — словарь слабых паролей и его .sha256
     docs/                    — описание архитектуры
     UML_*.drawio / *.png     — диаграммы проекта

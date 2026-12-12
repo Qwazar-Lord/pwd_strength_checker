@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module pwdchecker.access</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="pwdchecker.html" class="white">pwdchecker</a>.access</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5C%21_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%5C3-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%5C%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B%20%D0%BF%D1%80%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%5C%21_%D0%BF%D1%80%D0%BE%D0%B3%D0%B0%20%D0%B8%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B8%5Cpwdchecker%5Caccess.py">d:\!_универ\3-й курс\технология и методы прграммирования\!_прога и модули\pwdchecker\access.py</a></td></tr></table>
+    <p><span class="code">Разграничение&nbsp;доступа&nbsp;и&nbsp;буфер&nbsp;событий&nbsp;аудита.<br>
+&nbsp;<br>
+Модуль&nbsp;работает&nbsp;только&nbsp;со&nbsp;списками&nbsp;и&nbsp;стандартной&nbsp;библиотекой,<br>
+поэтому&nbsp;не&nbsp;создаёт&nbsp;циклических&nbsp;зависимостей.&nbsp;Списки&nbsp;ролей&nbsp;и<br>
+allowlist&nbsp;не&nbsp;изменяются:&nbsp;функции&nbsp;возвращают&nbsp;новые&nbsp;объекты.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="pwdchecker.access.html#AuditBuffer">AuditBuffer</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="AuditBuffer">class <strong>AuditBuffer</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#AuditBuffer">AuditBuffer</a>()&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Буфер&nbsp;событий&nbsp;аудита&nbsp;с&nbsp;изолированным&nbsp;списком&nbsp;на&nbsp;экземпляр.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="AuditBuffer-__init__"><strong>__init__</strong></a>(self) -&gt; None</dt><dd><span class="code">Создаёт&nbsp;пустой&nbsp;буфер.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-__len__"><strong>__len__</strong></a>(self) -&gt; int</dt><dd><span class="code">Возвращает&nbsp;число&nbsp;событий&nbsp;в&nbsp;буфере.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-add_event"><strong>add_event</strong></a>(self, event: dict[str, typing.Any]) -&gt; None</dt><dd><span class="code">Добавляет&nbsp;событие&nbsp;в&nbsp;буфер.<br>
+&nbsp;<br>
+Событие&nbsp;копируется,&nbsp;чтобы&nbsp;внешний&nbsp;словарь&nbsp;не&nbsp;стал&nbsp;псевдонимом<br>
+внутреннего&nbsp;состояния&nbsp;буфера.<br>
+&nbsp;<br>
+:param&nbsp;event:&nbsp;Словарь&nbsp;события.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;event&nbsp;не&nbsp;является&nbsp;словарём.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-count_events"><strong>count_events</strong></a>(self, level: str) -&gt; int</dt><dd><span class="code">Считает&nbsp;события&nbsp;с&nbsp;указанным&nbsp;уровнем.<br>
+&nbsp;<br>
+:param&nbsp;level:&nbsp;Уровень&nbsp;события&nbsp;(INFO,&nbsp;WARNING&nbsp;и&nbsp;т.&nbsp;п.).<br>
+:return:&nbsp;Количество&nbsp;событий.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-flush"><strong>flush</strong></a>(self) -&gt; list[dict[str, typing.Any]]</dt><dd><span class="code">Возвращает&nbsp;все&nbsp;события&nbsp;и&nbsp;очищает&nbsp;буфер.<br>
+&nbsp;<br>
+:return:&nbsp;Новый&nbsp;список&nbsp;событий.</span></dd></dl>
+
+<dl><dt><a name="AuditBuffer-get_last"><strong>get_last</strong></a>(self, n: int) -&gt; list[dict[str, typing.Any]]</dt><dd><span class="code">Возвращает&nbsp;последние&nbsp;n&nbsp;событий.<br>
+&nbsp;<br>
+:param&nbsp;n:&nbsp;Количество&nbsp;событий;&nbsp;при&nbsp;n&nbsp;&lt;=&nbsp;0&nbsp;возвращается&nbsp;[].<br>
+:return:&nbsp;Новый&nbsp;список&nbsp;(срез)&nbsp;событий.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;n&nbsp;не&nbsp;целое&nbsp;число.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-filter_allowed"><strong>filter_allowed</strong></a>(items: list[typing.Any], allowlist: list[typing.Any]) -&gt; list[typing.Any]</dt><dd><span class="code">Оставляет&nbsp;элементы,&nbsp;входящие&nbsp;в&nbsp;allowlist.<br>
+&nbsp;<br>
+Возвращается&nbsp;новый&nbsp;список;&nbsp;исходный&nbsp;items&nbsp;не&nbsp;изменяется.<br>
+&nbsp;<br>
+:param&nbsp;items:&nbsp;Проверяемые&nbsp;элементы.<br>
+:param&nbsp;allowlist:&nbsp;Разрешённые&nbsp;значения.<br>
+:return:&nbsp;Новый&nbsp;список&nbsp;элементов&nbsp;из&nbsp;allowlist.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;аргумент&nbsp;не&nbsp;является&nbsp;списком.</span></dd></dl>
+ <dl><dt><a name="-has_access"><strong>has_access</strong></a>(user_roles: list[str], allowed_roles: list[str]) -&gt; bool</dt><dd><span class="code">Проверяет&nbsp;пересечение&nbsp;ролей&nbsp;пользователя&nbsp;и&nbsp;разрешённых&nbsp;ролей.<br>
+&nbsp;<br>
+:param&nbsp;user_roles:&nbsp;Роли&nbsp;пользователя.<br>
+:param&nbsp;allowed_roles:&nbsp;Роли,&nbsp;дающие&nbsp;доступ.<br>
+:return:&nbsp;True,&nbsp;если&nbsp;хотя&nbsp;бы&nbsp;одна&nbsp;роль&nbsp;входит&nbsp;в&nbsp;allowed_roles.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;аргумент&nbsp;не&nbsp;является&nbsp;списком.</span></dd></dl>
+ <dl><dt><a name="-load_access_config"><strong>load_access_config</strong></a>(path: str | pathlib._local.Path) -&gt; list[str]</dt><dd><span class="code">Загружает&nbsp;список&nbsp;разрешённых&nbsp;ролей&nbsp;из&nbsp;JSON-файла.<br>
+&nbsp;<br>
+:param&nbsp;path:&nbsp;Путь&nbsp;к&nbsp;JSON-файлу&nbsp;с&nbsp;ключом&nbsp;allowed_roles.<br>
+:return:&nbsp;Новый&nbsp;список&nbsp;разрешённых&nbsp;ролей.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;путь&nbsp;не&nbsp;строка&nbsp;и&nbsp;не&nbsp;Path.<br>
+:raises&nbsp;ValueError:&nbsp;Если&nbsp;файл&nbsp;не&nbsp;читается,&nbsp;содержит&nbsp;неверный&nbsp;JSON<br>
+&nbsp;&nbsp;&nbsp;&nbsp;или&nbsp;поле&nbsp;allowed_roles&nbsp;имеет&nbsp;неверный&nbsp;тип.</span></dd></dl>
+</td></tr></table>
+</body></html>
