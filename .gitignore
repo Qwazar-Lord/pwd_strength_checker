@@ -7,6 +7,11 @@ __pycache__/
 htmlcov/
 *.log
 
+# Артефакты сборки пакета
+build/
+dist/
+*.egg-info/
+
 # Файлы, создаваемые при ручной проверке выгрузки
 /report.json
 /12sa

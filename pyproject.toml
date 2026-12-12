@@ -1,3 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pwd-strength-checker"
+version = "1.0.0"
+description = "Утилита для проверки паролей на надёжность"
+authors = [{ name = "Митриков А.Б." }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+pwdchecker = "pwdchecker.cli:main"
+
+[tool.setuptools]
+packages = ["pwdchecker"]
+
 [tool.pylint.main]
 py-version = "3.13"
 
