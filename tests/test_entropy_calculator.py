@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from src.entropy_calculator import EntropyCalculator
+from pwdchecker.entropy_calculator import EntropyCalculator
 
 
 def test_entropy_lowercase() -> None:

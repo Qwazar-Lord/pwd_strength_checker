@@ -1,7 +1,7 @@
 """Оценка сложности пароля по длине и группам символов."""
 
-from src.models import ComplexityReport
-from src.validators import validate_min_length, validate_password
+from pwdchecker.models import ComplexityReport
+from pwdchecker.validators import validate_min_length, validate_password
 
 
 class ComplexityEvaluator:  # pylint: disable=too-few-public-methods

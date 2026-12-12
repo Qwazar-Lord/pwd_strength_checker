@@ -1,5 +1,5 @@
 УТИЛИТА ПРОВЕРКИ ПАРОЛЕЙ НА НАДЁЖНОСТЬ
-Лабораторные работы № 5–6, вариант 5
+Лабораторные работы № 5–7, вариант 5
 ============================================================
 
 ПАПКА ПРОЕКТА
@@ -65,43 +65,43 @@
 
     validators — проверка входных данных:
 
-        python -c "from src.validators import validate_password; print(validate_password('Abc123!'))"
+        python -c "from pwdchecker.validators import validate_password; print(validate_password('Abc123!'))"
 
     dictionary_loader — загрузка словаря:
 
-        python -c "from pathlib import Path; from src.dictionary_loader import DictionaryLoader; print(len(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt')).load()))"
+        python -c "from pathlib import Path; from pwdchecker.dictionary_loader import DictionaryLoader; print(len(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt')).load()))"
 
     dictionary_checker — проверка по словарю и leet-вариант:
 
-        python -c "from pathlib import Path; from src.dictionary_loader import DictionaryLoader; from src.dictionary_checker import DictionaryChecker; w=DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt')).load(); c=DictionaryChecker(w); print(c.check_exact('password'), c.check_leet('p@ssw0rd'))"
+        python -c "from pathlib import Path; from pwdchecker.dictionary_loader import DictionaryLoader; from pwdchecker.dictionary_checker import DictionaryChecker; w=DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt')).load(); c=DictionaryChecker(w); print(c.check_exact('password'), c.check_leet('p@ssw0rd'))"
 
     entropy_calculator — энтропия пароля:
 
-        python -c "from src.entropy_calculator import EntropyCalculator; print(EntropyCalculator().calculate('Abc123!'))"
+        python -c "from pwdchecker.entropy_calculator import EntropyCalculator; print(EntropyCalculator().calculate('Abc123!'))"
 
     complexity_evaluator — длина и группы символов:
 
-        python -c "from src.complexity_evaluator import ComplexityEvaluator; print(ComplexityEvaluator().evaluate('Abc123!'))"
+        python -c "from pwdchecker.complexity_evaluator import ComplexityEvaluator; print(ComplexityEvaluator().evaluate('Abc123!'))"
 
     password_analyzer — итоговый вердикт:
 
-        python -c "from pathlib import Path; from src.dictionary_loader import DictionaryLoader; from src.password_analyzer import PasswordAnalyzer; a=PasswordAnalyzer(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt'))); print(a.analyze('password').verdict)"
+        python -c "from pathlib import Path; from pwdchecker.dictionary_loader import DictionaryLoader; from pwdchecker.password_analyzer import PasswordAnalyzer; a=PasswordAnalyzer(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt'))); print(a.analyze('password').verdict)"
 
     report_builder — консольный отчёт:
 
-        python -c "from pathlib import Path; from src.dictionary_loader import DictionaryLoader; from src.password_analyzer import PasswordAnalyzer; from src.report_builder import ReportBuilder; a=PasswordAnalyzer(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt'))); print(ReportBuilder().build_console(a.analyze('Abcdefg1')))"
+        python -c "from pathlib import Path; from pwdchecker.dictionary_loader import DictionaryLoader; from pwdchecker.password_analyzer import PasswordAnalyzer; from pwdchecker.report_builder import ReportBuilder; a=PasswordAnalyzer(DictionaryLoader(Path('data/dictionaries/sample_weak_passwords.txt'))); print(ReportBuilder().build_console(a.analyze('Abcdefg1')))"
 
     password_generator — генерация пароля на secrets:
 
-        python -c "from src.password_generator import PasswordGenerator; print(PasswordGenerator(16).generate())"
+        python -c "from pwdchecker.password_generator import PasswordGenerator; print(PasswordGenerator(16).generate())"
 
     checksum — контрольная сумма и проверка целостности:
 
-        python -c "from pathlib import Path; from src.checksum import IntegrityChecker; c=IntegrityChecker(Path('data/dictionaries/sample_weak_passwords.txt')); print(c.calculate())"
+        python -c "from pathlib import Path; from pwdchecker.checksum import IntegrityChecker; c=IntegrityChecker(Path('data/dictionaries/sample_weak_passwords.txt')); print(c.calculate())"
 
     models — единые подписи вердиктов:
 
-        python -c "from src.models import VERDICT_LABELS; print(VERDICT_LABELS)"
+        python -c "from pwdchecker.models import VERDICT_LABELS; print(VERDICT_LABELS)"
 
 ------------------------------------------------------------
 4. ПРОВЕРКИ: ТЕСТЫ, ПОКРЫТИЕ, PYLINT, BANDIT
@@ -120,7 +120,7 @@
     Код возврата: 0 — всё хорошо, 1 — есть ошибки.
 
     ВАЖНО: покрытие не запускается отдельной командой. Его
-    измеряет тот же pytest с ключами --cov=src и
+    измеряет тот же pytest с ключами --cov=pwdchecker и
     --cov-report=term-missing. Ключ --cov-fail-under=100 делает
     покрытие настоящей проверкой: если оно упадёт ниже 100 %,
     шаг завершится ошибкой.
@@ -128,20 +128,20 @@
     Или по отдельности из терминала:
 
     Тесты (они же измеряют покрытие):
-        python -m pytest --cov=src --cov-report=term-missing -q
+        python -m pytest --cov=pwdchecker --cov-report=term-missing -q
 
     Только тесты, без покрытия:
         python -m pytest -q
 
     Статический анализ стиля и логики:
-        python -m pylint src/
+        python -m pylint pwdchecker/
 
     Поиск уязвимостей:
-        python -m bandit -r src/
+        python -m bandit -r pwdchecker/
 
     Ожидаемый результат:
-        120 тестов проходят;
-        покрытие src/ — 100 %;
+        122 теста проходят;
+        покрытие pwdchecker/ — 100 %;
         pylint — 10.00/10;
         bandit — "No issues identified".
 
@@ -154,7 +154,7 @@
     run_checks.bat           — запуск тестов и анализаторов
     requirements.txt         — версии pytest, pylint, bandit и др.
     pyproject.toml           — настройки pylint
-    src/                     — модули программы
+    pwdchecker/                     — модули программы
         __init__.py
         models.py
         validators.py
@@ -164,6 +164,7 @@
         dictionary_loader.py
         password_generator.py
         checksum.py
+        cli.py
         password_analyzer.py
         report_builder.py
         ui.py

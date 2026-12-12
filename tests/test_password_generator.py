@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.password_generator import (
+from pwdchecker.password_generator import (
     DEFAULT_LENGTH,
     MAX_LENGTH,
     MIN_LENGTH,

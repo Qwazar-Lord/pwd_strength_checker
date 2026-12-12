@@ -1,6 +1,6 @@
 """Проверка пароля по словарю, включая leet-варианты."""
 
-from src.validators import validate_password
+from pwdchecker.validators import validate_password
 
 
 class DictionaryChecker:

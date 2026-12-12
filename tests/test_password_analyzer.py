@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from src.dictionary_loader import DictionaryLoader
-from src.password_analyzer import PasswordAnalyzer
+from pwdchecker.dictionary_loader import DictionaryLoader
+from pwdchecker.password_analyzer import PasswordAnalyzer
 
 DICT_PATH = Path("data/dictionaries/sample_weak_passwords.txt")
 

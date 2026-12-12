@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.dictionary_checker import DictionaryChecker
+from pwdchecker.dictionary_checker import DictionaryChecker
 
 
 def test_exact_match() -> None:

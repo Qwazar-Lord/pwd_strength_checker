@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from src.validators import (
+from pwdchecker.validators import (
     validate_min_length,
     validate_password,
     validate_path,

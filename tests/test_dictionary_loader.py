@@ -5,7 +5,7 @@ from unittest import mock
 
 import pytest
 
-from src.dictionary_loader import DictionaryError, DictionaryLoader
+from pwdchecker.dictionary_loader import DictionaryError, DictionaryLoader
 
 DICT_PATH = Path("data/dictionaries/sample_weak_passwords.txt")
 

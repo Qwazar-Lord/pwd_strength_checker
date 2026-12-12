@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from src.checksum import IntegrityChecker, IntegrityError
+from pwdchecker.checksum import IntegrityChecker, IntegrityError
 
 
 def make_file(

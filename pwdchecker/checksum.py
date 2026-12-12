@@ -9,7 +9,7 @@ import hashlib
 import hmac
 from pathlib import Path
 
-from src.validators import validate_path
+from pwdchecker.validators import validate_path
 
 CHUNK_SIZE = 65536
 

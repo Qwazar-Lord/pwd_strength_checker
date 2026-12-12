@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from src.dictionary_loader import DictionaryLoader
-from src.models import AnalysisResult, ComplexityReport
-from src.password_analyzer import PasswordAnalyzer
-from src.report_builder import ReportBuilder
-from src.ui import UserInterface
+from pwdchecker.dictionary_loader import DictionaryLoader
+from pwdchecker.models import AnalysisResult, ComplexityReport
+from pwdchecker.password_analyzer import PasswordAnalyzer
+from pwdchecker.report_builder import ReportBuilder
+from pwdchecker.ui import UserInterface
 
 DICT_PATH = Path("data/dictionaries/sample_weak_passwords.txt")
 
@@ -43,7 +43,7 @@ def test_check_password_flow_sets_result(
     capsys: pytest.CaptureFixture, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     ui = make_ui()
-    monkeypatch.setattr("src.ui.getpass", lambda prompt="": "password")
+    monkeypatch.setattr("pwdchecker.ui.getpass", lambda prompt="": "password")
     monkeypatch.setattr("builtins.input", FakeInput([""]))
 
     ui._check_password_flow()
@@ -58,7 +58,7 @@ def test_check_password_empty(
     capsys: pytest.CaptureFixture, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     ui = make_ui()
-    monkeypatch.setattr("src.ui.getpass", lambda prompt="": "")
+    monkeypatch.setattr("pwdchecker.ui.getpass", lambda prompt="": "")
     monkeypatch.setattr("builtins.input", FakeInput([""]))
 
     ui._check_password_flow()
@@ -161,7 +161,7 @@ def test_export_json_after_check(
 ) -> None:
     ui = make_ui()
     dest = tmp_path / "report.json"
-    monkeypatch.setattr("src.ui.getpass", lambda prompt="": "password")
+    monkeypatch.setattr("pwdchecker.ui.getpass", lambda prompt="": "password")
     monkeypatch.setattr("builtins.input", FakeInput(["", str(dest), ""]))
 
     ui._check_password_flow()
@@ -177,7 +177,7 @@ def test_export_json_write_error(
     ui = make_ui()
     directory = tmp_path / "dir"
     directory.mkdir()
-    monkeypatch.setattr("src.ui.getpass", lambda prompt="": "password")
+    monkeypatch.setattr("pwdchecker.ui.getpass", lambda prompt="": "password")
     monkeypatch.setattr("builtins.input", FakeInput(["", str(directory), ""]))
 
     ui._check_password_flow()
@@ -364,7 +364,7 @@ def test_check_password_flow_too_long(
     capsys: pytest.CaptureFixture, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     ui = make_ui()
-    monkeypatch.setattr("src.ui.getpass", lambda prompt="": "a" * 1025)
+    monkeypatch.setattr("pwdchecker.ui.getpass", lambda prompt="": "a" * 1025)
     monkeypatch.setattr("builtins.input", FakeInput([""]))
 
     ui._check_password_flow()
@@ -376,7 +376,7 @@ def test_export_json_default_filename(
     tmp_path: Path, capsys: pytest.CaptureFixture, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     ui = make_ui()
-    monkeypatch.setattr("src.ui.getpass", lambda prompt="": "password")
+    monkeypatch.setattr("pwdchecker.ui.getpass", lambda prompt="": "password")
     monkeypatch.setattr("builtins.input", FakeInput(["", "", ""]))
 
     ui._check_password_flow()

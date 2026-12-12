@@ -2,7 +2,7 @@
 
 import json
 
-from src.models import VERDICT_LABELS, AnalysisResult
+from pwdchecker.models import VERDICT_LABELS, AnalysisResult
 
 
 class ReportBuilder:

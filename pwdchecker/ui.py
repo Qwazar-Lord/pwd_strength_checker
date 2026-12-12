@@ -3,12 +3,12 @@
 from getpass import getpass
 from pathlib import Path
 
-from src.checksum import IntegrityChecker, IntegrityError
-from src.dictionary_loader import DictionaryError, DictionaryLoader
-from src.models import VERDICT_LABELS, AnalysisResult
-from src.password_analyzer import PasswordAnalyzer
-from src.password_generator import DEFAULT_LENGTH, PasswordGenerator
-from src.report_builder import ReportBuilder
+from pwdchecker.checksum import IntegrityChecker, IntegrityError
+from pwdchecker.dictionary_loader import DictionaryError, DictionaryLoader
+from pwdchecker.models import VERDICT_LABELS, AnalysisResult
+from pwdchecker.password_analyzer import PasswordAnalyzer
+from pwdchecker.password_generator import DEFAULT_LENGTH, PasswordGenerator
+from pwdchecker.report_builder import ReportBuilder
 
 
 class UserInterface:  # pylint: disable=too-few-public-methods

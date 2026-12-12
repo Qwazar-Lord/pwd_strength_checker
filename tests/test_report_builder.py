@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from src.models import AnalysisResult, ComplexityReport
-from src.report_builder import ReportBuilder
+from pwdchecker.models import AnalysisResult, ComplexityReport
+from pwdchecker.report_builder import ReportBuilder
 
 
 def make_result(verdict: str = "weak") -> AnalysisResult:

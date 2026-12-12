@@ -1,6 +1,6 @@
 # pwd_strength_checker
 
-Утилита для проверки паролей на надёжность (ЛР5–ЛР6, вариант 5).
+Утилита для проверки паролей на надёжность (ЛР5–ЛР7, вариант 5).
 
 ## Возможности
 
@@ -24,21 +24,30 @@ python main.py
 Подробная инструкция — в файле `ИНСТРУКЦИЯ_ПО_ЗАПУСКУ.txt`.
 Демонстрация всех модулей — `python demo_modules.py`.
 
+## Установка пакета
+
+```powershell
+python -m build
+pip install dist/pwd_strength_checker-1.0.0-py3-none-any.whl
+pwdchecker
+```
+
 ## Проверки
 
 ```powershell
-python -m pytest --cov=src --cov-report=term-missing -q
-python -m pylint src/
-python -m bandit -r src/
+python -m pytest --cov=pwdchecker --cov-report=term-missing -q
+python -m pylint pwdchecker/
+python -m bandit -r pwdchecker/
+python -m pip_audit -r requirements.txt
 ```
 
-Все проверки сразу — `run_checks.bat`: 120 тестов, покрытие 100 %,
+Все проверки сразу — `run_checks.bat`: 122 теста, покрытие 100 %,
 pylint 10.00/10, bandit без замечаний.
 
 ## Структура
 
-- `src/` — модули программы;
+- `pwdchecker/` — пакет с модулями программы;
 - `tests/` — тесты pytest;
 - `data/dictionaries/` — словарь слабых паролей и контрольная сумма;
-- `docs/` — описание архитектуры;
-- `main.py` — точка входа.
+- `docs/` — описание архитектуры и документация pydoc;
+- `main.py` — точка входа для запуска из каталога проекта.

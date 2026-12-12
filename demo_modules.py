@@ -10,16 +10,16 @@
 
 from pathlib import Path
 
-from src.checksum import IntegrityChecker
-from src.complexity_evaluator import ComplexityEvaluator
-from src.dictionary_checker import DictionaryChecker
-from src.dictionary_loader import DictionaryLoader
-from src.entropy_calculator import EntropyCalculator
-from src.models import VERDICT_LABELS
-from src.password_analyzer import PasswordAnalyzer
-from src.password_generator import PasswordGenerator
-from src.report_builder import ReportBuilder
-from src.validators import (
+from pwdchecker.checksum import IntegrityChecker
+from pwdchecker.complexity_evaluator import ComplexityEvaluator
+from pwdchecker.dictionary_checker import DictionaryChecker
+from pwdchecker.dictionary_loader import DictionaryLoader
+from pwdchecker.entropy_calculator import EntropyCalculator
+from pwdchecker.models import VERDICT_LABELS
+from pwdchecker.password_analyzer import PasswordAnalyzer
+from pwdchecker.password_generator import PasswordGenerator
+from pwdchecker.report_builder import ReportBuilder
+from pwdchecker.validators import (
     validate_min_length,
     validate_password,
     validate_path,

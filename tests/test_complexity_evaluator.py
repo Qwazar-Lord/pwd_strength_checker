@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.complexity_evaluator import ComplexityEvaluator
+from pwdchecker.complexity_evaluator import ComplexityEvaluator
 
 
 def test_all_categories() -> None:

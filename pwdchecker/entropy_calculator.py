@@ -8,7 +8,7 @@
 import math
 import string
 
-from src.validators import validate_password
+from pwdchecker.validators import validate_password
 
 
 class EntropyCalculator:  # pylint: disable=too-few-public-methods

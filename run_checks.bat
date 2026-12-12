@@ -6,26 +6,26 @@ set FAILED=0
 
 echo ============================================================
 echo  1. TESTS + COVERAGE
-echo     python -m pytest --cov=src --cov-report=term-missing -q
+echo     python -m pytest --cov=pwdchecker --cov-report=term-missing -q
 echo     Coverage is measured by the same pytest command.
 echo ============================================================
-python -m pytest --cov=src --cov-report=term-missing --cov-fail-under=100 -q
+python -m pytest --cov=pwdchecker --cov-report=term-missing --cov-fail-under=100 -q
 if errorlevel 1 goto tests_failed
 
 echo.
 echo ============================================================
 echo  2. PYLINT - code quality and style
-echo     python -m pylint src/
+echo     python -m pylint pwdchecker/
 echo ============================================================
-python -m pylint src/
+python -m pylint pwdchecker/
 if errorlevel 1 goto pylint_failed
 
 echo.
 echo ============================================================
 echo  3. BANDIT - security issues
-echo     python -m bandit -r src/
+echo     python -m bandit -r pwdchecker/
 echo ============================================================
-python -m bandit -r src/
+python -m bandit -r pwdchecker/
 if errorlevel 1 goto bandit_failed
 
 goto summary

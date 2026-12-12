@@ -3,7 +3,7 @@
 import logging
 from pathlib import Path
 
-from src.validators import validate_path
+from pwdchecker.validators import validate_path
 
 logger = logging.getLogger(__name__)
 

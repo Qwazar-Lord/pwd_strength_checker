@@ -2,12 +2,12 @@
 
 from pathlib import Path
 
-from src.complexity_evaluator import ComplexityEvaluator
-from src.dictionary_checker import DictionaryChecker
-from src.dictionary_loader import DictionaryLoader
-from src.entropy_calculator import EntropyCalculator
-from src.models import AnalysisResult
-from src.validators import validate_min_length, validate_password
+from pwdchecker.complexity_evaluator import ComplexityEvaluator
+from pwdchecker.dictionary_checker import DictionaryChecker
+from pwdchecker.dictionary_loader import DictionaryLoader
+from pwdchecker.entropy_calculator import EntropyCalculator
+from pwdchecker.models import AnalysisResult
+from pwdchecker.validators import validate_min_length, validate_password
 
 
 class PasswordAnalyzer:
