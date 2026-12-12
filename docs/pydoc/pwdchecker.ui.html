@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module pwdchecker.ui</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="pwdchecker.html" class="white">pwdchecker</a>.ui</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5C%21_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%5C3-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%5C%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B%20%D0%BF%D1%80%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%5C%21_%D0%BF%D1%80%D0%BE%D0%B3%D0%B0%20%D0%B8%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B8%5Cpwdchecker%5Cui.py">d:\!_универ\3-й курс\технология и методы прграммирования\!_прога и модули\pwdchecker\ui.py</a></td></tr></table>
+    <p><span class="code">Консольный&nbsp;интерфейс&nbsp;утилиты&nbsp;проверки&nbsp;паролей.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="pwdchecker.ui.html#UserInterface">UserInterface</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="UserInterface">class <strong>UserInterface</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#UserInterface">UserInterface</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;analyzer:&nbsp;pwdchecker.password_analyzer.PasswordAnalyzer,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reporter:&nbsp;pwdchecker.report_builder.ReportBuilder,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dictionary_path:&nbsp;pathlib._local.Path&nbsp;=&nbsp;WindowsPath('data/dictionaries/sample_weak_passwords.txt')<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Консольный&nbsp;интерфейс&nbsp;программы&nbsp;с&nbsp;полным&nbsp;меню.<br>
+&nbsp;<br>
+Наружу&nbsp;открыт&nbsp;только&nbsp;метод&nbsp;<a href="#UserInterface-run">run</a>(),&nbsp;остальные&nbsp;экраны&nbsp;—<br>
+внутренние&nbsp;обработчики,&nbsp;поэтому&nbsp;too-few-public-methods<br>
+отключено&nbsp;осознанно.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="UserInterface-__init__"><strong>__init__</strong></a>(
+    self,
+    analyzer: pwdchecker.password_analyzer.PasswordAnalyzer,
+    reporter: pwdchecker.report_builder.ReportBuilder,
+    dictionary_path: pathlib._local.Path = WindowsPath('data/dictionaries/sample_weak_passwords.txt')
+) -&gt; None</dt><dd><span class="code">Создаёт&nbsp;интерфейс.<br>
+&nbsp;<br>
+:param&nbsp;analyzer:&nbsp;Анализатор&nbsp;паролей.<br>
+:param&nbsp;reporter:&nbsp;Построитель&nbsp;отчётов.<br>
+:param&nbsp;dictionary_path:&nbsp;Путь&nbsp;к&nbsp;файлу&nbsp;словаря&nbsp;по&nbsp;умолчанию.</span></dd></dl>
+
+<dl><dt><a name="UserInterface-run"><strong>run</strong></a>(self) -&gt; None</dt><dd><span class="code">Запускает&nbsp;цикл&nbsp;главного&nbsp;меню.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>DEFAULT_LENGTH</strong> = 16<br>
+<strong>VERDICT_LABELS</strong> = {'medium': 'СРЕДНИЙ', 'strong': 'НАДЁЖНЫЙ', 'weak': 'СЛАБЫЙ'}</td></tr></table>
+</body></html>

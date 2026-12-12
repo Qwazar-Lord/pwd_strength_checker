@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module pwdchecker.report_builder</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="pwdchecker.html" class="white">pwdchecker</a>.report_builder</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5C%21_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%5C3-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%5C%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B%20%D0%BF%D1%80%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%5C%21_%D0%BF%D1%80%D0%BE%D0%B3%D0%B0%20%D0%B8%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B8%5Cpwdchecker%5Creport_builder.py">d:\!_универ\3-й курс\технология и методы прграммирования\!_прога и модули\pwdchecker\report_builder.py</a></td></tr></table>
+    <p><span class="code">Формирование&nbsp;отчёта&nbsp;в&nbsp;консольном&nbsp;и&nbsp;JSON-формате.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="pwdchecker.report_builder.html#ReportBuilder">ReportBuilder</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ReportBuilder">class <strong>ReportBuilder</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Формирование&nbsp;отчёта&nbsp;в&nbsp;консольном&nbsp;и&nbsp;JSON-формате.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="ReportBuilder-build_console"><strong>build_console</strong></a>(self, result: pwdchecker.models.AnalysisResult) -&gt; str</dt><dd><span class="code">Возвращает&nbsp;текстовый&nbsp;отчёт&nbsp;для&nbsp;вывода&nbsp;в&nbsp;консоль.<br>
+&nbsp;<br>
+:param&nbsp;result:&nbsp;Результат&nbsp;анализа&nbsp;пароля.<br>
+:return:&nbsp;Многострочный&nbsp;текстовый&nbsp;отчёт.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;передан&nbsp;не&nbsp;AnalysisResult.</span></dd></dl>
+
+<dl><dt><a name="ReportBuilder-build_json"><strong>build_json</strong></a>(self, result: pwdchecker.models.AnalysisResult) -&gt; str</dt><dd><span class="code">Возвращает&nbsp;отчёт&nbsp;в&nbsp;формате&nbsp;JSON.<br>
+&nbsp;<br>
+:param&nbsp;result:&nbsp;Результат&nbsp;анализа&nbsp;пароля.<br>
+:return:&nbsp;Строка&nbsp;JSON&nbsp;с&nbsp;результатами&nbsp;проверки.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;передан&nbsp;не&nbsp;AnalysisResult.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>VERDICT_LABELS</strong> = {'medium': 'СРЕДНИЙ', 'strong': 'НАДЁЖНЫЙ', 'weak': 'СЛАБЫЙ'}</td></tr></table>
+</body></html>

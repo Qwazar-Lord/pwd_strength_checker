@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module pwdchecker.models</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="pwdchecker.html" class="white">pwdchecker</a>.models</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5C%21_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%5C3-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%5C%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B%20%D0%BF%D1%80%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%5C%21_%D0%BF%D1%80%D0%BE%D0%B3%D0%B0%20%D0%B8%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B8%5Cpwdchecker%5Cmodels.py">d:\!_универ\3-й курс\технология и методы прграммирования\!_прога и модули\pwdchecker\models.py</a></td></tr></table>
+    <p><span class="code">Модели&nbsp;данных&nbsp;проекта.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="pwdchecker.models.html#AnalysisResult">AnalysisResult</a>
+</dt><dt class="heading-text"><a href="pwdchecker.models.html#ComplexityReport">ComplexityReport</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="AnalysisResult">class <strong>AnalysisResult</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#AnalysisResult">AnalysisResult</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;password_length:&nbsp;int,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;entropy_bits:&nbsp;float,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;in_dictionary:&nbsp;bool,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;is_leet_variant:&nbsp;bool,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;complexity:&nbsp;pwdchecker.models.<a href="#ComplexityReport">ComplexityReport</a>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verdict:&nbsp;str<br>
+)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Интегральный&nbsp;результат&nbsp;проверки&nbsp;пароля.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="AnalysisResult-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="AnalysisResult-__init__"><strong>__init__</strong></a>(
+    self,
+    password_length: int,
+    entropy_bits: float,
+    in_dictionary: bool,
+    is_leet_variant: bool,
+    complexity: pwdchecker.models.ComplexityReport,
+    verdict: str
+) -&gt; None</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="AnalysisResult-__replace__"><strong>__replace__</strong></a> = _replace(self, /, **changes)<span class="grey"><span class="heading-text"> from <a href="dataclasses.html">dataclasses</a></span></span></dt></dl>
+
+<dl><dt><a name="AnalysisResult-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {'complexity': &lt;class 'pwdchecker.models.ComplexityReport'&gt;, 'entropy_bits': &lt;class 'float'&gt;, 'in_dictionary': &lt;class 'bool'&gt;, 'is_leet_variant': &lt;class 'bool'&gt;, 'password_length': &lt;class 'int'&gt;, 'verdict': &lt;class 'str'&gt;}</dl>
+
+<dl><dt><strong>__dataclass_fields__</strong> = {'complexity': Field(name='complexity',type=&lt;class 'pwdchecker....appingproxy({}),kw_only=False,_field_type=_FIELD), 'entropy_bits': Field(name='entropy_bits',type=&lt;class 'float'&gt;,d...appingproxy({}),kw_only=False,_field_type=_FIELD), 'in_dictionary': Field(name='in_dictionary',type=&lt;class 'bool'&gt;,d...appingproxy({}),kw_only=False,_field_type=_FIELD), 'is_leet_variant': Field(name='is_leet_variant',type=&lt;class 'bool'&gt;...appingproxy({}),kw_only=False,_field_type=_FIELD), 'password_length': Field(name='password_length',type=&lt;class 'int'&gt;,...appingproxy({}),kw_only=False,_field_type=_FIELD), 'verdict': Field(name='verdict',type=&lt;class 'str'&gt;,default=...appingproxy({}),kw_only=False,_field_type=_FIELD)}</dl>
+
+<dl><dt><strong>__dataclass_params__</strong> = _DataclassParams(init=True,repr=True,eq=True,ord...rue,kw_only=False,slots=False,weakref_slot=False)</dl>
+
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+<dl><dt><strong>__match_args__</strong> = ('password_length', 'entropy_bits', 'in_dictionary', 'is_leet_variant', 'complexity', 'verdict')</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ComplexityReport">class <strong>ComplexityReport</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ComplexityReport">ComplexityReport</a>(length:&nbsp;int,&nbsp;categories_used:&nbsp;int,&nbsp;is_long_enough:&nbsp;bool)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Результат&nbsp;оценки&nbsp;сложности&nbsp;пароля.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="ComplexityReport-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="ComplexityReport-__init__"><strong>__init__</strong></a>(self, length: int, categories_used: int, is_long_enough: bool) -&gt; None</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="ComplexityReport-__replace__"><strong>__replace__</strong></a> = _replace(self, /, **changes)<span class="grey"><span class="heading-text"> from <a href="dataclasses.html">dataclasses</a></span></span></dt></dl>
+
+<dl><dt><a name="ComplexityReport-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {'categories_used': &lt;class 'int'&gt;, 'is_long_enough': &lt;class 'bool'&gt;, 'length': &lt;class 'int'&gt;}</dl>
+
+<dl><dt><strong>__dataclass_fields__</strong> = {'categories_used': Field(name='categories_used',type=&lt;class 'int'&gt;,...appingproxy({}),kw_only=False,_field_type=_FIELD), 'is_long_enough': Field(name='is_long_enough',type=&lt;class 'bool'&gt;,...appingproxy({}),kw_only=False,_field_type=_FIELD), 'length': Field(name='length',type=&lt;class 'int'&gt;,default=&lt;...appingproxy({}),kw_only=False,_field_type=_FIELD)}</dl>
+
+<dl><dt><strong>__dataclass_params__</strong> = _DataclassParams(init=True,repr=True,eq=True,ord...rue,kw_only=False,slots=False,weakref_slot=False)</dl>
+
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+<dl><dt><strong>__match_args__</strong> = ('length', 'categories_used', 'is_long_enough')</dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>VERDICT_LABELS</strong> = {'medium': 'СРЕДНИЙ', 'strong': 'НАДЁЖНЫЙ', 'weak': 'СЛАБЫЙ'}</td></tr></table>
+</body></html>

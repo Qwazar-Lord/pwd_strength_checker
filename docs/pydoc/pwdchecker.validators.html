@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module pwdchecker.validators</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="pwdchecker.html" class="white">pwdchecker</a>.validators</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5C%21_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%5C3-%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%5C%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D1%8B%20%D0%BF%D1%80%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%5C%21_%D0%BF%D1%80%D0%BE%D0%B3%D0%B0%20%D0%B8%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B8%5Cpwdchecker%5Cvalidators.py">d:\!_универ\3-й курс\технология и методы прграммирования\!_прога и модули\pwdchecker\validators.py</a></td></tr></table>
+    <p><span class="code">Проверка&nbsp;входных&nbsp;данных,&nbsp;общая&nbsp;для&nbsp;всех&nbsp;модулей&nbsp;проекта.<br>
+&nbsp;<br>
+Модуль&nbsp;не&nbsp;импортирует&nbsp;другие&nbsp;модули&nbsp;проекта,&nbsp;поэтому&nbsp;не&nbsp;создаёт<br>
+циклических&nbsp;зависимостей.&nbsp;Проверки&nbsp;выполняются&nbsp;на&nbsp;границе&nbsp;модулей:<br>
+именно&nbsp;здесь&nbsp;отсекаются&nbsp;неверные&nbsp;типы,&nbsp;пустые&nbsp;значения&nbsp;и&nbsp;слишком<br>
+длинные&nbsp;строки,&nbsp;которые&nbsp;могут&nbsp;прийти&nbsp;извне.</span></p>
+<p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-validate_min_length"><strong>validate_min_length</strong></a>(min_length: int) -&gt; int</dt><dd><span class="code">Проверяет&nbsp;минимальную&nbsp;длину&nbsp;пароля&nbsp;из&nbsp;настроек.<br>
+&nbsp;<br>
+:param&nbsp;min_length:&nbsp;Минимальная&nbsp;длина&nbsp;пароля.<br>
+:return:&nbsp;Проверенное&nbsp;значение.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;значение&nbsp;не&nbsp;целое&nbsp;число.<br>
+:raises&nbsp;ValueError:&nbsp;Если&nbsp;значение&nbsp;вне&nbsp;диапазона&nbsp;4–128.</span></dd></dl>
+ <dl><dt><a name="-validate_password"><strong>validate_password</strong></a>(password: str) -&gt; str</dt><dd><span class="code">Проверяет&nbsp;пароль,&nbsp;поступивший&nbsp;извне.<br>
+&nbsp;<br>
+:param&nbsp;password:&nbsp;Проверяемый&nbsp;пароль.<br>
+:return:&nbsp;Тот&nbsp;же&nbsp;пароль,&nbsp;если&nbsp;проверка&nbsp;пройдена.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;пароль&nbsp;не&nbsp;является&nbsp;строкой.<br>
+:raises&nbsp;ValueError:&nbsp;Если&nbsp;пароль&nbsp;пустой&nbsp;или&nbsp;слишком&nbsp;длинный.</span></dd></dl>
+ <dl><dt><a name="-validate_path"><strong>validate_path</strong></a>(path: str | pathlib._local.Path) -&gt; pathlib._local.Path</dt><dd><span class="code">Проверяет&nbsp;путь&nbsp;к&nbsp;файлу.<br>
+&nbsp;<br>
+:param&nbsp;path:&nbsp;Путь&nbsp;в&nbsp;виде&nbsp;строки&nbsp;или&nbsp;pathlib.Path.<br>
+:return:&nbsp;Путь&nbsp;в&nbsp;виде&nbsp;Path.<br>
+:raises&nbsp;TypeError:&nbsp;Если&nbsp;путь&nbsp;не&nbsp;строка&nbsp;и&nbsp;не&nbsp;Path.<br>
+:raises&nbsp;ValueError:&nbsp;Если&nbsp;путь&nbsp;пустой.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>MAX_ALLOWED_LENGTH</strong> = 128<br>
+<strong>MAX_PASSWORD_LENGTH</strong> = 1024<br>
+<strong>MIN_ALLOWED_LENGTH</strong> = 4</td></tr></table>
+</body></html>
